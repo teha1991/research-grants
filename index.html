@@ -65,14 +65,46 @@ h3{font-size:17px}.meta b{width:100%}
 nav button{padding:7px 0}nav{gap:4px}
 }
 @media print{section,#jump{display:none}article{break-inside:avoid}header{color:black;padding:0}.tools{margin:0}.sub,#stats,.brand{color:black}}
+/* 締切カレンダー */
+#calendar{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #112f3e04;margin-top:14px;padding:18px 24px 14px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;align-items:start}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:13.5px}
+.cal caption{text-align:left;font-size:15px;font-weight:700;padding:0 0 5px 5px}
+.cal caption span{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+.cal th{font-size:11.5px;font-weight:400;color:var(--muted);padding:0 0 2px}
+.cal th:first-child{color:#b0452f}.cal th:last-child{color:#2f6296}
+.cal td{padding:1px;height:27px;line-height:25px}
+.cal .gone{color:#a3b1b7}
+.cal .today{box-shadow:inset 0 0 0 1.5px var(--muted);border-radius:7px}
+.cal button{display:block;width:100%;height:25px;padding:0;border-radius:6px;background:#cdebe0;color:#00564b;font-size:13.5px;font-weight:700;line-height:25px}
+.cal button:hover{background:var(--pine);color:white}
+.cal .near{background:#ffd9c6;color:#9c340d}
+.cal .near:hover{background:#b33d13}
+.calnote{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:9px;padding:9px 5px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.calnote i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#cdebe0;margin-right:6px;vertical-align:-1.5px}
+.calnote .near{background:#ffd9c6}.calnote .now{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}
+#later{margin-left:auto}
+#later button{padding:0 0 0 10px;font-size:13px;font-weight:700;color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+#later button:hover{background:none;text-decoration-thickness:2px}
+article{scroll-margin-top:14px}
+article.picked{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
+@media(max-width:920px){.months{gap:20px}}
+@media(max-width:720px){
+#calendar{padding:13px 12px 10px;margin-top:10px}
+.months{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}.cal{flex:0 0 218px;scroll-snap-align:start}
+.cal td{height:30px;line-height:28px}.cal button{height:28px;line-height:28px}
+#later{margin-left:0;width:100%}
+}
+@media print{#calendar{display:none}}
 </style><header><svg class="wave" aria-hidden="true" viewBox="0 0 900 240" preserveAspectRatio="none" stroke="#85e8d5" fill="none"><path d="M0 150 C220 170 320 -110 540 85 S850 125 950 10"/><path d="M0 154 C220 162 320 -98 540 89 S850 113 950 16"/><path d="M0 158 C220 154 320 -86 540 93 S850 101 950 22"/><path d="M0 162 C220 146 320 -74 540 97 S850 89 950 28"/><path d="M0 166 C220 138 320 -62 540 101 S850 77 950 34"/><path d="M0 170 C220 130 320 -50 540 105 S850 65 950 40"/><path d="M0 174 C220 122 320 -38 540 109 S850 53 950 46"/><path d="M0 178 C220 114 320 -26 540 113 S850 41 950 52"/><path d="M0 182 C220 106 320 -14 540 117 S850 29 950 58"/><path d="M0 186 C220 98 320 -2 540 121 S850 17 950 64"/><path d="M0 190 C220 90 320 10 540 125 S850 5 950 70"/><path d="M0 194 C220 82 320 22 540 129 S850 -7 950 76"/><path d="M0 198 C220 74 320 34 540 133 S850 -19 950 82"/><path d="M0 202 C220 66 320 46 540 137 S850 -31 950 88"/><path d="M0 206 C220 58 320 58 540 141 S850 -43 950 94"/><path d="M0 210 C220 50 320 70 540 145 S850 -55 950 100"/><path d="M0 214 C220 42 320 82 540 149 S850 -67 950 106"/><path d="M0 218 C220 34 320 94 540 153 S850 -79 950 112"/><path d="M0 222 C220 26 320 106 540 157 S850 -91 950 118"/><path d="M0 226 C220 18 320 118 540 161 S850 -103 950 124"/><path d="M0 230 C220 10 320 130 540 165 S850 -115 950 130"/><path d="M0 234 C220 2 320 142 540 169 S850 -127 950 136"/><path d="M0 238 C220 -6 320 154 540 173 S850 -139 950 142"/><path d="M0 242 C220 -14 320 166 540 177 S850 -151 950 148"/><path d="M0 246 C220 -22 320 178 540 181 S850 -163 950 154"/><path d="M0 250 C220 -30 320 190 540 185 S850 -175 950 160"/><path d="M0 254 C220 -38 320 202 540 189 S850 -187 950 166"/></svg>
 <div class="wrap"><div><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h4m2 0h4"/></svg>RESEARCH FUNDING</div>
 <h1>研究助成カレンダー</h1><div class="sub">アルゴリズム・経済分析・環境政策</div></div><div id="stats"></div></div></header>
 <main><div class="tools"><div id="switch"><button id="nowBtn"></button><button id="newBtn"></button><button id="yearBtn"></button></div>
 <section><label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" placeholder="財団名・テーマで検索" aria-label="検索"></label><select id="field" aria-label="分野"><option value="">全分野</option><option value="情">アルゴリズム・情報</option><option value="経">経済分析</option><option value="環">環境政策・環境経済（技術含む）</option></select><select aria-label="種類" id="kind"><option value="">全種類</option><option value="研">研究助成</option><option value="共">共同利用・共同研究</option><option value="交">国際交流・会議</option><option value="開">開発・事業化</option><option value="人">研究者支援</option><option value="発">成果公開</option></select><select id="region" aria-label="地域"><option value="">国内外</option><option>国内</option><option>海外</option></select><button id="reset">リセット</button></section></div>
+<div id="calendar" aria-label="締切カレンダー"><div class="months"></div><div class="calnote"><span><i></i>募集中の締切日</span><span><i class="near"></i>7日以内</span><span><i class="now"></i>今日</span><span id="later"></span></div></div>
 <div class="summary">締切は原則日本時間です。学内締切や応募資格は募集要項をご確認ください。件数は募集回・区分別です。</div><div id="present"><h2 id="current"></h2><div id="cards"></div>
 </div><div id="upcoming"><h2 id="next"></h2><small>募集予定月・要項公開予定と、締切のみ公表された募集です。予定月を締切として集計していません。</small><div id="future"></div></div><div id="annual"><h2>年間の締切月</h2><small>数字は前回実績を含む締切件数。月を選ぶと下の一覧を絞り込み、もう一度押すと全月に戻ります。</small><nav></nav>
-<h2 id="label"></h2><small>「前回」は準備の目安です。締切日が不明の予告は上欄に表示します。時刻は日本時間、学内締切は別途ご確認ください。</small><div id="rows"></div></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button><footer>公開要項を基にした選定リストです。分野は研究テーマとの関連による分類です。各回の条件・提出方法は公式サイトをご確認ください。保存済みのHTMLでは日付と残日数のみ自動更新されます。公募の追加・変更は最新版でご確認ください。</footer></main>
+<h2 id="label"></h2><small>「前回」は準備の目安です。締切日が不明の予告は上欄に表示します。時刻は日本時間、学内締切は別途ご確認ください。</small><div id="rows"></div></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button><footer>公開要項を基にした選定リストです。分野は研究テーマとの関連による分類です。各回の条件・提出方法は公式サイトをご確認ください。保存済みのHTMLでは日付と残日数のみ自動更新されます。<a style="display:inline-block;margin-top:8px;padding:6px 12px" href="https://teha1991.github.io/research-grants/" target="_blank" rel="noopener">最新の公募情報を確認する ↗</a></footer></main>
 <script>
 const checked="2026-12-24", data=[
  [
@@ -1561,6 +1593,16 @@ const match=r=>(!$('#kind').value||r[8]===$('#kind').value)&&(!$('#region').valu
 let all=data.filter(match).sort(sort),open=all.filter(r=>status(r)==='募集中'),plans=notices.concat(data).filter(r=>match(r)&&!['前回','募集中'].includes(status(r))).sort(sort);
 ['present','upcoming','annual'].forEach((id,i)=>{let b=$(['#nowBtn','#newBtn','#yearBtn'][i]);b.innerHTML=['募集中','予告・要確認','年間締切'][i]+'<strong>'+[open.length,plans.length,all.length][i]+'</strong>';b.className=i===tab?'on':'';b.setAttribute('aria-pressed',i===tab);$('#'+id).hidden=i!==tab;b.onclick=()=>{tab=i;render()}});
 $('#stats').innerHTML='情報確認 '+checked.replaceAll('-','.')+'　<br>本日 '+day.replaceAll('-','.')+' JST';
+/* 締切カレンダー：今月から4か月分。募集中の締切日を、絞り込みに合わせて表示 */
+let by={},cal='',end='';for(const r of open)(by[r[0].slice(0,10)]||=[]).push(r);
+for(let i=0;i<4;i++){let s=new Date(Date.UTC(+day.slice(0,4),+day.slice(5,7)-1+i,1)),y=s.getUTCFullYear(),m=s.getUTCMonth()+1,len=new Date(Date.UTC(y,m,0)).getUTCDate(),count=0,cells=Array(s.getUTCDay()).fill('<td></td>');end=s.toISOString().slice(0,7);
+for(let d=1;d<=len;d++){let k=end+'-'+String(d).padStart(2,'0'),rs=by[k],c=k===day?'today':k<day?'gone':'',label=rs&&m+'月'+d+'日 締切'+rs.length+'件：'+rs.map(r=>r[2]+' '+r[3]).join('、');count+=rs?rs.length:0;
+cells.push(`<td class="${c}">${rs?`<button data-go="${k}" class="${diff(rs[0])<=7?'near':''}" title="${label}" aria-label="${label}">${d}</button>`:d}</td>`)}
+let rows='';for(let j=0;j<cells.length;j+=7)rows+='<tr>'+cells.slice(j,j+7).join('')+'</tr>';
+cal+=`<table class="cal"><caption>${y}年${m}月${count?'<span>'+count+' 件</span>':''}</caption><thead><tr>${[...'日月火水木金土'].map(w=>'<th scope="col">'+w+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table>`}
+$('.months').innerHTML=cal;
+let later=Object.keys(by).filter(k=>k.slice(0,7)>end);
+$('#later').innerHTML=later.length?(+end.slice(5)%12+1)+'月以降'+later.map(k=>`<button data-go="${k}">${+k.slice(5,7)}/${k.slice(8)}</button>`).join(''):'';
 function card(r){
 let [t,f,o,n,h,u,start,caption]=r,st=status(r),live=st==='募集中',notice=t.length===7;
 let prev=notice&&data.find(x=>x[2]===o&&x[3]===n);
@@ -1568,7 +1610,7 @@ let badge=live?(diff(r)?'あと '+diff(r)+' 日':'本日締切'):st;
 let detail=notice?'締切未発表':t.slice(11)||(o==='G-7奨学財団'?'消印有効':'時刻要確認');
 let when=notice?+t.slice(5,7)+'月':+t.slice(5,7)+'/'+t.slice(8,10)+' <span>('+ '日月火水木金土'[new Date(t.slice(0,10)).getUTCDay()]+')</span>';
 let tags=[cats[r[8]],r[9],...[...f].map(x=>({情:'情報',経:'経済',環:'環境'})[x])];
-return `<article class="${live?(diff(r)<=7?'live soon':'live'):''}">
+return `<article class="${live?(diff(r)<=7?'live soon':'live'):''}" data-date="${t.slice(0,10)}">
 <div class="date"><small>${t.slice(0,4)}年${notice?'':' 締切'}</small><b>${when}</b><small>${detail}</small><em>${badge}</em></div>
 <div><div class="meta"><b>${o}</b>${tags.map(x=>'<span>'+x+'</span>').join('')}</div>
 <h3><a target="_blank" rel="noopener" href="${u}">${n}</a></h3><p>${h}</p>${prev?'<small>前回締切 '+prev[0]+'</small>':''}
@@ -1578,8 +1620,6 @@ $('#next').textContent='公募予告・受付日要確認　'+plans.length+' 件
 $('#current').textContent='募集中　'+open.length+' 件';$('#cards').innerHTML=open.map(card).join('')||'掲載中の条件に該当する公募はありません。';
 $('nav').replaceChildren();for(let i=1;i<=12;i++){let b=document.createElement('button');b.innerHTML=i+'月<strong>'+all.filter(r=>mo(r)==i).length+'</strong>';b.className=month===i?'on':'';b.setAttribute('aria-pressed',month===i);b.onclick=()=>{month=month===i?0:i;render()};$('nav').append(b)}
 let list=all.filter(r=>!month||mo(r)==month).sort((a,b)=>mo(a)-mo(b)||a[0].slice(8).localeCompare(b[0].slice(8)));$('#label').textContent=(month?month+'月':'全月')+'の一覧　'+list.length+' 件';$('#rows').innerHTML=list.map(card).join('')||'該当する掲載はありません。'}
-$('#kind').onchange=$('#region').onchange=$('#field').onchange=$('#query').oninput=()=>{month=0;render()};$('#reset').onclick=()=>{tab=0;$('#kind').value=$('#region').value=$('#query').value=$('#field').value='';month=0;render()};render();setInterval(render,60000)
+$('#kind').onchange=$('#region').onchange=$('#field').onchange=$('#query').oninput=()=>{month=0;render()};$('#reset').onclick=()=>{tab=0;$('#kind').value=$('#region').value=$('#query').value=$('#field').value='';month=0;render()};$('#calendar').onclick=e=>{let b=e.target.closest('[data-go]');if(!b)return;let k=b.dataset.go;tab=0;render();let hits=document.querySelectorAll(`#cards [data-date="${k}"]`);hits.forEach(x=>x.classList.add('picked'));hits[0]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+render();setInterval(render,60000)
 </script></html>
-
-
-
