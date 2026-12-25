@@ -193,7 +193,9 @@ IROS|ロボット||270301|||270927|1001||www.ieee-ras.org/event/2027-ieee-rsj-in
 ICCV|画像認識|||||271003|07|Hong Kong|iccv.thecvf.com/Conferences/2027|投稿締切は未確認
 ECML-PKDD|機械学習|||||270830|0903|Eindhoven|ecmlpkdd.org/2027/|投稿締切は未確認
 RecSys|情報検索|||||270823|27|Honolulu|recsys.acm.org/recsys27/|投稿締切は未確認
-Oligo Workshop|ゲーム理論||270131|270314||270602|04|Corvinus University of Budapest|sites.google.com/view/oligoworkshop2027|産業組織・市場設計・オークション`;
+Oligo Workshop|ゲーム理論||270131|270314||270602|04|Corvinus University of Budapest|sites.google.com/view/oligoworkshop2027|産業組織・市場設計・オークション
+FOCS|計算理論||260401|260703|261001|261108|11|NYU Kimmel Center, New York|focs.computer.org/2026/|IEEE Symposium on Foundations of Computer Science · 本文締切は4月1日21:00 UTC
+FOCS|計算理論|||||271108|11|Hyatt Regency La Jolla, San Diego|tc.computer.org/tcmf/2026/11/15/focs-2026-business-meeting-slides/|IEEE Symposium on Foundations of Computer Science · 投稿締切未確認。11月12日は任意参加のワークショップ。会議名から開催発表資料へ。`;
 const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ'],rows=raw.split('\n').map(x=>x.split('|'));
 const catalog=`計算理論 FSTTCS FOCS ITCS APPROX RANDOM COCOON MFCS CSR LATIN TAMC TCS ICTCS SOFSEM CATS DLT CIAA AFL DCM MCU DCFS NCMA LATA UC CiE STACS CCC
 アルゴリズム ESA ISAAC IPEC WADS SWAT WAOA ALENEX ANALCO SOSA SODA SEA CIAC IWOCA AofA FUN ALGOSENSORS ATMOS FAW AAIM AAAC WALCOM COCOA CALDAM MAPSP IPCO ISCO SPAA OPTIMA MIP MISTA
@@ -223,7 +225,7 @@ AI AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA
 const groups=catalog.split('\n').map(l=>l.split(' ')), dated=new Set(rows.filter(r=>r[6].startsWith('27')||r[3].startsWith('27')).map(r=>r[0].toUpperCase()));
 const cross=`計算理論 CIAC IPEC COCOON SODA ICALP LICS FSCD SAT COLT ALT QIP TQC PODS ISAAC WALCOM CPM WADS SWAT ESA APPROX RANDOM CSL FSTTCS
 アルゴリズム WG EC WINE SAGT COMSOC PODC DISC SAND SIROCCO OPODIS STOC FOCS ITCS ICALP FCT STACS MFCS SOFSEM CPM WORDS CCCG SoCG EuroCG EuroComb GD SPAA APDCM COLT ALT GECCO CEC SAT CP ICAPS SoCS SPIRE WABI RECOMB DCC LAGOS GROW GRADES ICGT FPSAC ALGOSENSORS IPDPS MATCH-UP QIP TQC
-グラフ CIAC SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
+グラフ FOCS CIAC SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
 幾何 GD SODA ESA SWAT WADS ISAAC 3DV SGP
 文字列 IWOCA CPM DLT CIAA LATA ESA SPIRE RECOMB WABI
 分散 SPAA ALGOSENSORS PPoPP MLSys SIGMETRICS
@@ -286,6 +288,9 @@ $('forward').onclick=()=>shiftGrid(1);
 $('home').onclick=()=>shiftGrid(-offset);
 function shiftGrid(n){offset+=n;selected='';$('grid').scrollLeft=0;draw()}
 const enText={
+ "IEEE Symposium on Foundations of Computer Science · 本文締切は4月1日21:00 UTC":"IEEE Symposium on Foundations of Computer Science · Paper deadline Apr 1 at 21:00 UTC",
+ "IEEE Symposium on Foundations of Computer Science · 投稿締切未確認。11月12日は任意参加のワークショップ。会議名から開催発表資料へ。":"IEEE Symposium on Foundations of Computer Science · Submission deadline unconfirmed. Optional workshops Nov 12. The title links to the conference announcement.",
+ "全日程から検索結果を見る":"Show matches across all dates",
  "産業組織・市場設計・オークション":"Industrial organization, market design and auctions",
  "本会議・京都会場": "Main conference in Kyoto",
  "グラフ理論": "Graph theory",
@@ -532,6 +537,7 @@ $('current').textContent=(month?month+'月の':'')+(tab===1?'締切後・開催�
 $('current').dataset.order=tab===5?'分野別':by;
 $('directory').innerHTML='';
 $('hint').innerHTML=tab==5?'2027年の日程を未収録の候補です。略称を押すと募集要項をウェブ検索します。併催・隔年開催・休止の可能性がある会議やワークショップも含みます。':query&&waiting.length?'<button onclick="tab=5;month=0;draw()">調査候補も見る（'+waiting.length+'）</button>':'';
+if(query&&tab!==5&&all.length>result.length)$('hint').innerHTML+='<button onclick="tab=4;month=0;draw()">全日程から検索結果を見る ('+all.length+')</button>';
 if(tab==5){
 
 $('list').innerHTML=waiting.length?'':'該当する候補はありません。';
