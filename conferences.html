@@ -131,7 +131,7 @@ SODA|アルゴリズム||260709|||270124|27|Philadelphia|www.siam.org/conference
 ISAAC|アルゴリズム||260626|||261206|09||www.algo-door.com/isaac2026/|通知 9月上旬|A
 IPEC|アルゴリズム||260629|260802||260902|04||algo-conference.org/2026/ipec/|パラメータ化計算量|A
 EUMAS|ゲーム理論||260518|260630|260719|260921|25|Malmö|euramas.github.io/eumas2026/|AI|A
-ESA|アルゴリズム|260421|260423|260626|||||algo-conference.org/2026/esa/||A
+ESA|アルゴリズム|260421|260423|260626||260831|0902|L’Aquila|algo-conference.org/2026/esa/||A
 MFCS|計算理論||260424|||260824|28|Paris|mfcs2026.irif.fr|
 DNA|計算理論||260403|||260803|07|Fayetteville|dna32.sciencesconf.org|
 AofA|アルゴリズム||260301|||260622|26|Munich|aofa2026.info|確率・組合せ解析
@@ -249,7 +249,7 @@ COMSOC|ゲーム理論||250511|250720||250917|19|Vienna|comsoc-community.org/arc
 LAGOS|グラフ||250510|250730|250820|251110|14|Buenos Aires|lagos.mat.br/lagos2025/index.html|
 OPTIMA|アルゴリズム|261102|261109|||261127|28|Kamianets-Podilskyi, Ukraine|easychair.org/cfp/optima2026|Modern Problems of Mathematical Modelling, Forecasting, and Optimization
 MISTA|アルゴリズム||261230|270301|270401|270608|10|Tours, France|mistaconference.net/dates/|通常論文の締切を掲載。要旨論文は2027年1月15日締切`;
-const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ'],rows=raw.split('\n').map(x=>x.split('|'));
+const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ','開催日未確認'],rows=raw.split('\n').map(x=>x.split('|'));
 const catalog=`計算理論 FSTTCS FOCS ITCS APPROX RANDOM COCOON MFCS CSR LATIN TAMC TCS ICTCS SOFSEM CATS DLT CIAA AFL DCM MCU DCFS NCMA LATA UC CiE STACS CCC
 アルゴリズム ESA ISAAC IPEC WADS SWAT WAOA ALENEX ANALCO SOSA SODA SEA CIAC IWOCA AofA FUN ALGOSENSORS ATMOS FAW AAIM AAAC WALCOM COCOA CALDAM MAPSP IPCO ISCO SPAA OPTIMA MIP MISTA
 グラフ WG GD EuroComb LAGOS GROW ICGT GRADES GASCom CANADAM FPSAC
@@ -411,6 +411,7 @@ const enText={
  "登録後に本文提出": "Register before submitting the paper",
  "要旨・論文共通": "Same deadline for abstracts and papers",
  "知識表現・推論": "Knowledge representation and reasoning",
+ "開催日未確認":"Conference dates unconfirmed",
  "第3期・新規論文可、開催日要確認": "Round 3 · New papers welcome. Conference dates unconfirmed",
  "遺伝的アルゴリズム": "Genetic algorithms",
  "Full Paper": "Full paper",
@@ -580,7 +581,7 @@ let all=rows.map((r,id)=>{
 let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
 function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
 function open(d){return d&&(z?now<time(d):today<=d)}
-let next=open(a)?a:open(p)?p:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:y<today.slice(0,2)?3:1,key=[next||p,s,v,p,a,c][order]||'';
+let next=open(a)?a:open(p)?p:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:7,key=[next||p,s,v,p,a,c][order]||'';
 let j=next&&z?new Date(time(next)+32400000).toISOString().slice(5,16).replace('T',' ').replace('-','/'):'';
 let md=d=>d?dt(d).slice(5):'—',left=next?Math.ceil(((z?time(next):Date.parse(dt(next).replaceAll('/','-')+'T23:59:59+09:00'))-now)/86400000):0;
 let range=dt(s)+(s&&e!==s.slice(-2)?'–'+(e.length==4?e.slice(0,2)+'/':'')+e.slice(-2):'');
@@ -600,7 +601,7 @@ return {r,key,status,events,html:'<article id="conf-'+id+'" class="'+(next?(left
 }).filter(t=>match(t.r[0])&&normalizeSearch(fields(t.r[0]).map(translate).join(' ')+' '+translate(t.r[8])+' '+translate(t.r[10]||'')+' '+fields(t.r[0]).join(' ')+' '+t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).includes(query));
 calendar(all,dt(today).replaceAll('/','-'));
 $('stats').innerHTML='日程 '+rows.length+' 件　／　'+dt(today)+' JST<br><a href="https://teha1991.github.io/research-grants/">研究助成カレンダー ↗</a>';
-$('switch').innerHTML=[0,1,2,6,4,3,5].map(i=>'<button class="'+(tab===i?'on':'')+'" aria-pressed="'+(tab===i)+'" onclick="tab='+i+';month=0;draw()">'+labels[i]+' <strong>'+(i===5?waiting.length:all.filter(t=>i===4||t.status===i).length)+'</strong></button>').join('');
+$('switch').innerHTML=[0,1,2,6,4,3,5,...(all.some(t=>t.status===7)?[7]:[])].map(i=>'<button class="'+(tab===i?'on':'')+'" aria-pressed="'+(tab===i)+'" onclick="tab='+i+';month=0;draw()">'+labels[i]+' <strong>'+(i===5?waiting.length:all.filter(t=>i===4||t.status===i).length)+'</strong></button>').join('');
 $('annual').hidden=tab!==4;
 $('sort').disabled=tab===5;
 let by=['投稿締切順','開催日順','採否通知順','本文締切順','要旨締切順','最終稿順'][$('sort').selectedIndex];
