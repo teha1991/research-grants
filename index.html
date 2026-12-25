@@ -32,7 +32,7 @@ button:hover,select:hover{background:#edf8f6}
 h2{font-size:20px;letter-spacing:.015em;margin:23px 0 10px}
 #current{display:flex;align-items:center;justify-content:space-between}
 #current:after{content:'締切が近い順';font-size:13px;color:var(--muted);font-weight:400}
-article{display:grid;grid-template-columns:140px 1fr auto;align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+article{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
 article:hover{border-color:#9bbdb9;box-shadow:0 5px 16px #1d48470c}
 .date{text-align:center;border-right:1px solid var(--line);padding-right:12px;display:grid;justify-items:center;gap:3px}
 .date b{font-size:26px;line-height:1.25;letter-spacing:-.02em}
@@ -46,8 +46,8 @@ em{font-style:normal;font-size:13px;font-weight:700;padding:3px 12px;border-radi
 .meta span{padding:1px 7px;background:#eef3f5;border-radius:5px}
 h3{font-size:19px;line-height:1.48;margin:5px 0}
 p{margin:3px 0;color:#344e5a;font-size:14px}
-article a{color:var(--pine);border:1px solid #acd2cc;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap}
-article a:hover{background:var(--pine);color:white}
+h3 a{color:var(--pine);text-decoration:underline;text-decoration-color:#9acac3;text-decoration-thickness:1px;text-underline-offset:4px}
+h3 a:hover,h3 a:focus-visible{color:#004b43;text-decoration-color:currentColor;text-decoration-thickness:2px}
 nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
 nav strong{display:block;margin:4px auto 0;width:fit-content}
 #jump{display:block;margin:24px 0 0 auto}
@@ -61,7 +61,7 @@ section{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0}sel
 article{display:flex;align-items:stretch;flex-direction:column;gap:11px;padding:15px;margin:10px 0}
 .date{display:flex;align-items:baseline;gap:5px;padding:0 0 11px;border:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .date b{font-size:21px}.date span{font-size:12px}em{margin:0 0 0 auto;padding:3px 8px;font-size:12px}
-h3{font-size:17px}.meta b{width:100%}article a{text-align:center;padding:8px}
+h3{font-size:17px}.meta b{width:100%}
 nav button{padding:7px 0}nav{gap:4px}
 }
 @media print{section,#jump{display:none}article{break-inside:avoid}header{color:black;padding:0}.tools{margin:0}.sub,#stats,.brand{color:black}}
@@ -1571,9 +1571,9 @@ let tags=[cats[r[8]],r[9],...[...f].map(x=>({情:'情報',経:'経済',環:'環�
 return `<article class="${live?(diff(r)<=7?'live soon':'live'):''}">
 <div class="date"><small>${t.slice(0,4)}年${notice?'':' 締切'}</small><b>${when}</b><small>${detail}</small><em>${badge}</em></div>
 <div><div class="meta"><b>${o}</b>${tags.map(x=>'<span>'+x+'</span>').join('')}</div>
-<h3>${n}</h3><p>${h}</p>${prev?'<small>前回締切 '+prev[0]+'</small>':''}
+<h3><a target="_blank" rel="noopener" href="${u}">${n}</a></h3><p>${h}</p>${prev?'<small>前回締切 '+prev[0]+'</small>':''}
 ${start?'<small>'+(caption||'受付開始 '+start)+'</small>':''}</div>
-<a target="_blank" rel="noopener" href="${u}">募集情報　↗</a></article>`}
+</article>`}
 $('#next').textContent='公募予告・受付日要確認　'+plans.length+' 件';$('#future').innerHTML=plans.map(card).join('')||'該当する予告はありません。';
 $('#current').textContent='募集中　'+open.length+' 件';$('#cards').innerHTML=open.map(card).join('')||'掲載中の条件に該当する公募はありません。';
 $('nav').replaceChildren();for(let i=1;i<=12;i++){let b=document.createElement('button');b.innerHTML=i+'月<strong>'+all.filter(r=>mo(r)==i).length+'</strong>';b.className=month===i?'on':'';b.setAttribute('aria-pressed',month===i);b.onclick=()=>{month=month===i?0:i;render()};$('nav').append(b)}
