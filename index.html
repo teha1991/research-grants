@@ -106,7 +106,7 @@ article.picked{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
 </div><div id="upcoming"><h2 id="next"></h2><small>募集予定月・要項公開予定と、締切のみ公表された募集です。予定月を締切として集計していません。</small><div id="future"></div></div><div id="annual"><h2>年間の締切月</h2><small>数字は前回実績を含む締切件数。月を選ぶと下の一覧を絞り込み、もう一度押すと全月に戻ります。</small><nav></nav>
 <h2 id="label"></h2><small>「前回」は準備の目安です。締切日が不明の予告は上欄に表示します。時刻は日本時間、学内締切は別途ご確認ください。</small><div id="rows"></div></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button><footer>公開要項を基にした選定リストです。分野は研究テーマとの関連による分類です。各回の条件・提出方法は公式サイトをご確認ください。保存済みのHTMLでは日付と残日数のみ自動更新されます。<a style="display:inline-block;margin-top:8px;padding:6px 12px" href="https://teha1991.github.io/research-grants/" target="_blank" rel="noopener">最新の公募情報を確認する ↗</a></footer></main>
 <script>
-const checked="2026-12-24", data=[
+const checked="2026-12-25", data=[
  [
   "2027-01-08 12:00",
   "経",
@@ -1462,6 +1462,54 @@ const checked="2026-12-24", data=[
   null,
   "研",
   "国内"
+ ],
+ [
+  "2027-01-29 17:30",
+  "情経",
+  "厚生労働省",
+  "厚生労働科学研究費補助金・統計情報総合研究（27AB0101）",
+  "介護サービス施設・事業所調査の標本抽出方法を改善する研究。年約400万円（間接経費込み）、1年。代表者または分担者に公的統計の専門知識が必要。e-Radで所属機関の承認まで必要。",
+  "https://www.mhlw.go.jp/stf/newpage_78226.html",
+  "2026-12-25",
+  null,
+  "研",
+  "国内"
+ ],
+ [
+  "2027-01-29 17:30",
+  "経",
+  "厚生労働省",
+  "厚生労働科学研究費補助金・政策科学推進研究（27AA0101）",
+  "総合診療医等の養成・確保と地域定着の効果を検証。全国調査ができる研究班が対象。年約600万円（間接経費込み）、3年。e-Radで所属機関の承認まで必要。",
+  "https://www.mhlw.go.jp/stf/newpage_78226.html",
+  "2026-12-25",
+  null,
+  "研",
+  "国内"
+ ],
+ [
+  "2027-03-09 17:00",
+  "情経",
+  "日本学術振興会",
+  "日スウェーデン先端科学シンポジウム（FoS）",
+  "全分野。旅費・宿泊費・食費を支援。原則45歳以下の博士または博士取得後15年以内。国内研究職歴通算5年以上等。機関必着、学内締切は別。",
+  "https://www.jsps.go.jp/j-fos/boshu/2027-2.html",
+  "2027-03-03",
+  "機関受付 2027-03-03 〜 03-09",
+  "交",
+  "国内"
+ ],
+ [
+  "2026-12-03 12:00",
+  "情",
+  "国立情報学研究所（NII）",
+  "公募型共同研究 2027年度",
+  "NII教員と連携する情報学研究。自由提案公募型は年80万円まで、国際共同研究は100万円まで。",
+  "https://www.nii.ac.jp/research/upload/2027_NII_koubo_boshu.pdf",
+  null,
+  null,
+  "共",
+  "国内"
  ]
 ], notices=[
  [
@@ -1583,6 +1631,18 @@ const checked="2026-12-24", data=[
   null,
   "研",
   "海外"
+ ],
+ [
+  "2027-02",
+  "情",
+  "JST",
+  "A-STEP 産学共同",
+  "2027年度の育成・本格フェーズ。2月上旬公募開始、4月上旬締切予定。予算成立が前提。",
+  "https://www.jst.go.jp/a-step/index.html",
+  null,
+  null,
+  "開",
+  "国内"
  ]
 ];
 const $=x=>document.querySelector(x);let month=0,tab=0;const cats={"研":"研究助成","共":"共同利用・共同研究","交":"国際交流・会議","開":"開発・事業化","人":"研究者支援","発":"成果公開"};
