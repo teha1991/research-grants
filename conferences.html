@@ -32,7 +32,7 @@ button:hover,select:hover{background:#edf8f6}
 h2{font-size:20px;letter-spacing:.015em;margin:23px 0 10px}
 #current{display:flex;align-items:center;justify-content:space-between}
 #current:after{content:'締切が近い順';font-size:13px;color:var(--muted);font-weight:400}
-article{display:grid;grid-template-columns:140px 1fr auto;align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+article{display:grid;grid-template-columns:140px 1fr;align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
 article:hover{border-color:#9bbdb9;box-shadow:0 5px 16px #1d48470c}
 .date{text-align:center;border-right:1px solid var(--line);padding-right:12px;display:grid;justify-items:center;gap:3px}
 .date b{font-size:26px;line-height:1.25;letter-spacing:-.02em}
@@ -46,8 +46,7 @@ em{font-style:normal;font-size:13px;font-weight:700;padding:3px 12px;border-radi
 .meta span{padding:1px 7px;background:#eef3f5;border-radius:5px}
 h3{font-size:19px;line-height:1.48;margin:5px 0}
 p{margin:3px 0;color:#344e5a;font-size:14px}
-article a{color:var(--pine);border:1px solid #acd2cc;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap}
-article a:hover{background:var(--pine);color:white}
+h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:#87bfb4;text-decoration-thickness:1px;text-underline-offset:4px}h3 a:hover{color:var(--pine);text-decoration-color:currentColor}
 nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
 nav strong{display:block;margin:4px auto 0;width:fit-content}
 #jump{display:block;margin:24px 0 0 auto}
@@ -61,7 +60,7 @@ section{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0}sel
 article{display:flex;align-items:stretch;flex-direction:column;gap:11px;padding:15px;margin:10px 0}
 .date{display:flex;align-items:baseline;gap:5px;padding:0 0 11px;border:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .date b{font-size:21px}.date span{font-size:12px}em{margin:0 0 0 auto;padding:3px 8px;font-size:12px}
-h3{font-size:17px}.meta b{width:100%}article a{text-align:center;padding:8px}
+h3{font-size:17px}.meta b{font-size:13px}
 nav button{padding:7px 0}nav{gap:4px}
 }
 @media print{section,#jump{display:none}article{break-inside:avoid}header{color:black;padding:0}.tools{margin:0}.sub,#stats,.brand{color:black}}
@@ -72,10 +71,10 @@ nav button{padding:7px 0}nav{gap:4px}
 <div class="wrap"><div><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h4m2 0h4"/></svg>CONFERENCE CALENDAR</div>
 <h1>国際会議カレンダー</h1><div class="sub">理論計算機科学・人工知能・ゲーム理論</div></div><div id="stats"></div></div></header>
 <main><div class="tools"><div id="switch"></div><section><label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="q" type="search" placeholder="会議名・都市・キーワード" aria-label="検索"></label><select id="family" aria-label="領域"><option value="">TCS ＋ AI</option><option>TCS</option><option>AI</option></select><select id="field" aria-label="分野"><option value="">全分野</option></select><select id="sort" aria-label="並び順・集計基準"><option>投稿締切順</option><option>開催日順</option><option>採否通知順</option><option>本文締切順</option><option>要旨締切順</option><option>最終稿順</option></select><button id="reset">リセット</button></section></div>
-<div class="summary">日付は主催者表記です。締切時刻が分かる場合は日本時間も併記します。要旨には事前登録を含みます。</div>
+<div class="summary">会議名から公式サイトを開けます。日付は主催者表記です。締切時刻が分かる場合は日本時間も併記します。要旨には事前登録を含みます。</div>
 <div id="annual" hidden><h2>年間スケジュール</h2><small id="legend"></small><nav id="months"></nav></div>
 <h2 id="current"></h2><div id="hint"></div><div id="list"></div><div id="directory"></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button>
-<footer>資料更新 2026/12/25　｜　学習理論・ゲーム理論は両領域に表示。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
+<footer>資料更新 2026/12/25　｜　複数分野に該当する会議は各分野に表示し、総件数では同じ開催回を1件と数えます。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
 const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
 WG|グラフ|270131|270205|270409|270510|270616|18|Schloss Schney|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
 CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|計算量|A
@@ -184,14 +183,44 @@ AI AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA
 進化計算 GECCO CEC PPSN EuroGP EvoCOP EvoApplications EvoMUSART FOGA ANTS EMO SSCI ALIFE
 人間中心AI CHI CSCW UIST IUI DIS Ubicomp MobileHCI IVA ACII AIED EDM LAK L@S ITS ICER CHIL MLHC AMIA COMPASS VR`;
 const groups=catalog.split('\n').map(l=>l.split(' ')), dated=new Set(rows.filter(r=>r[6].startsWith('27')||r[3].startsWith('27')).map(r=>r[0].toUpperCase()));
-const pending=groups.flatMap(([f,...names])=>names.filter(n=>!dated.has(n.toUpperCase())).map(n=>[n,f]));
-function match(f){let idx=groups.findIndex(g=>g[0]==f);return (!$('family').value||($('family').value=='AI'?idx>=12:idx<=13))&&(!$('field').value||$('field').value==f)}
-for(let f of new Set([...groups.map(g=>g[0]),...rows.map(x=>x[1])]))$('field').add(new Option(f,f))
+const cross=`計算理論 CIAC IPEC COCOON SODA ICALP LICS FSCD SAT COLT ALT QIP TQC PODS ISAAC WALCOM CPM WADS SWAT ESA APPROX RANDOM CSL FSTTCS
+アルゴリズム WG EC WINE SAGT COMSOC PODC DISC SAND SIROCCO OPODIS STOC FOCS ITCS ICALP FCT STACS MFCS SOFSEM CPM WORDS CCCG SoCG EuroCG EuroComb GD SPAA APDCM COLT ALT GECCO CEC SAT CP ICAPS SoCS SPIRE WABI RECOMB DCC LAGOS GROW GRADES ICGT FPSAC ALGOSENSORS IPDPS MATCH-UP QIP TQC
+グラフ SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
+幾何 GD SODA ESA SWAT WADS ISAAC 3DV SGP
+文字列 IWOCA CPM DLT CIAA LATA ESA SPIRE RECOMB WABI
+分散 SPAA ALGOSENSORS PPoPP MLSys SIGMETRICS
+論理・検証 ICALP FCT MFCS STACS CSL KR CP TARK PODS ICDT JELIA DL NMR LPNMR ICLP CADE IJCAR LICS
+言語理論 ICALP FSCD LICS FOSSACS PPDP FLOPS TYPES
+情報理論 DCC CCC ITCS TQC QIP QCrypt
+量子計算 QPL QTML QCrypt
+暗号理論 QCrypt
+データベース理論 SIGMOD VLDB ICDE CIKM EDBT DASFAA
+ゲーム理論 IJCAI AAAI ECAI TARK AAMAS EUMAS EC COMSOC PRIMA
+学習理論 ICML AISTATS UAI NeurIPS ALT COLT CLeaR
+AI AAMAS EUMAS PRIMA DAI KR ICAPS SAT CP UAI AAAI IJCAI ECAI ICML ICLR NeurIPS AISTATS CVPR ICCV ECCV ACL EMNLP COLM KDD IJCNN ICANN ICRA IROS CoRL GECCO ICGA AIIDE
+機械学習 AAAI IJCAI ECAI AAMAS COLT ALT KDD ICDM ICWSM SIGIR RecSys ACL EMNLP CVPR ICCV ECCV ICML ICLR GECCO INTERSPEECH ICRA IROS ECML-PKDD WWW ICASSP CoRL COLM NAACL EACL AACL BMVC WACV PAKDD SDM WSDM CIKM MIDL MICCAI ISMIR CEC PPSN QTML
+推論・計画 IJCAI ECAI AAAI AAMAS SAT CP CADE IJCAR ICLP JELIA TABLEAUX ICRA IROS RSS
+自然言語処理 INTERSPEECH SIGIR ECIR WSDM CIKM COLM SIGDIAL SLT ASRU ICASSP
+画像認識 ICRA IROS CoRL ACM-MM ISMAR ICMI ICME
+データマイニング SIGIR RecSys ECML-PKDD ICDE VLDB EDBT ECIR CHIIR JCDL WSDM KDD WWW LoG NetSci
+情報検索 WWW KDD ICWSM CIKM WSDM ISMIR ICMR ACM-MM
+音声・音楽 ACM-MM ICMI ICME SIGDIAL IWSLT
+ロボット CoRL HRI RO-MAN WAFR
+人間中心AI HRI RO-MAN RecSys ICWSM AIES FAccT HCOMP CHI CSCW UIST IUI`;
+const tags=new Map(),add=(n,f)=>{const k=n.toUpperCase();if(!tags.has(k))tags.set(k,new Set());tags.get(k).add(f)};
+for(const [f,...names] of [...groups,...cross.split('\n').map(l=>l.split(' '))]) for(const n of names)add(n,f);
+for(const [n,f] of rows)for(const t of f.split(','))add(n,t);
+const fields=n=>[...tags.get(n.toUpperCase())];
+const pending=[...new Set(groups.flatMap(g=>g.slice(1)))].filter(n=>!dated.has(n.toUpperCase()));
+const shared=['ゲーム理論','学習理論'];
+const areaOK=f=>!$('family').value||shared.includes(f)||($('family').value==='AI')===(groups.findIndex(g=>g[0]===f)>=14);
+function match(n){let fs=fields(n);return fs.some(areaOK)&&(!$('field').value||fs.includes($('field').value))}
+for(let [f] of groups)$('field').add(new Option(f,f))
 let month=0;
 let tab=0;
 function draw(){
 let now=Date.now(),today=new Date(now+32400000).toISOString().slice(2,10).replaceAll('-',''),order=$('sort').selectedIndex;
-let query=$('q').value.toLowerCase().trim(), waiting=pending.filter(([n,f])=>match(f)&&(n+' '+f).toLowerCase().includes(query));
+let query=$('q').value.toLowerCase().trim(), waiting=pending.filter(n=>match(n)&&(n+' '+fields(n).join(' ')).toLowerCase().includes(query));
 let all=rows.map(r=>{
 let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
 function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
@@ -207,8 +236,8 @@ let badge=next&&(tab!==4||d===next)?(left<=1?'24時間以内':'あと '+left+' �
 if(next&&!z&&next===today)badge='本日・時刻要確認';
 let detail=next===d&&next?(z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認'):'';
 let line=next?(next===a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z==='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認'):'';
-return {r,key,status,html:'<article class="'+(next?(left<=7?'live soon':'live'):'')+'"><div class="date"><small>'+(d?'20'+d.slice(0,2)+'年 ':'')+kind+'</small><b>'+(d?+d.slice(2,4)+'/'+d.slice(4)+' <span>('+day+')</span>':'未確認')+'</b><small>'+detail+'</small><em>'+badge+'</em></div><div><div class="meta"><b>'+f+'</b><span>'+(status===1?'締切後・開催前':labels[status])+'</span>'+(l?'<span>'+l+'</span>':'')+'</div><h3>'+n+' 20'+y+'</h3><p class="details">'+[a,p,v,c].map((x,i)=>'<span>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(x&&x.slice(0,2)!==y?dt(x):md(x))+'</b></span>').join('')+'</p><p>開催 '+range+'</p>'+(line?'<p class="jst">'+line+'</p>':'')+(m?'<small>'+m+'</small>':'')+'</div><a target="_blank" rel="noopener" href="https://'+u+'">公式サイト　↗</a></article>'}
-}).filter(t=>match(t.r[1])&&(t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).toLowerCase().includes(query));
+return {r,key,status,html:'<article class="'+(next?(left<=7?'live soon':'live'):'')+'"><div class="date"><small>'+(d?'20'+d.slice(0,2)+'年 ':'')+kind+'</small><b>'+(d?+d.slice(2,4)+'/'+d.slice(4)+' <span>('+day+')</span>':'未確認')+'</b><small>'+detail+'</small><em>'+badge+'</em></div><div><div class="meta"><b>'+fields(n).join('</b><b>')+'</b><span>'+(status===1?'締切後・開催前':labels[status])+'</span>'+(l?'<span>'+l+'</span>':'')+'</div><h3><a target="_blank" rel="noopener" href="https://'+u+'">'+n+' 20'+y+'</a></h3><p class="details">'+[a,p,v,c].map((x,i)=>'<span>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(x&&x.slice(0,2)!==y?dt(x):md(x))+'</b></span>').join('')+'</p><p>開催 '+range+'</p>'+(line?'<p class="jst">'+line+'</p>':'')+(m?'<small>'+m+'</small>':'')+'</div></article>'}
+}).filter(t=>match(t.r[0])&&(fields(t.r[0]).join(' ')+' '+t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).toLowerCase().includes(query));
 $('stats').innerHTML='日程 '+rows.length+' 件　／　'+dt(today)+' JST<br><a href="https://teha1991.github.io/research-grants/">研究助成カレンダー ↗</a>';
 $('switch').innerHTML=[0,1,2,6,4,3,5].map(i=>'<button class="'+(tab===i?'on':'')+'" aria-pressed="'+(tab===i)+'" onclick="tab='+i+';month=0;draw()">'+labels[i]+' <strong>'+(i===5?waiting.length:all.filter(t=>i===4||t.status===i).length)+'</strong></button>').join('');
 $('annual').hidden=tab!==4;
@@ -225,10 +254,10 @@ $('hint').innerHTML=tab==5?'2027年の日程を未収録の候補です。略称
 if(tab==5){
 
 $('list').innerHTML=waiting.length?'':'該当する候補はありません。';
-$('directory').innerHTML=groups.map(([f])=>{let a=waiting.filter(t=>t[1]==f);return !a.length?'':'<div><small>'+a.length+'</small><b>'+f+'</b>'+a.map(([n])=>'<a href="https://www.google.com/search?q='+encodeURIComponent(n+' 2027 '+f+' conference call for papers')+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'</div>'}).join('');return}
+$('directory').innerHTML=groups.map(([f])=>{let a=waiting.filter(n=>fields(n).includes(f)&&($('field').value?$('field').value===f:areaOK(f)));return !a.length?'':'<div><small>'+a.length+'</small><b>'+f+'</b>'+a.map(n=>'<a href="https://www.google.com/search?q='+encodeURIComponent(n+' 2027 '+f+' conference call for papers')+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'</div>'}).join('');return}
 $('list').innerHTML=result.map(t=>t.html).join('')||'該当する会議はありません。'
 }
-document.querySelectorAll('input,select').forEach(x=>x.oninput=()=>{month=0;draw()});$('family').oninput=()=>{$('field').value='';draw()};$('field').oninput=()=>{if($('field').value&&!match($('field').value))$('family').value='';draw()}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=()=>{month=0;draw()});$('family').oninput=()=>{month=0;$('field').value='';draw()};$('field').oninput=()=>{month=0;draw()}
 $('reset').onclick=()=>{month=0;tab=0;$('q').value='';$('family').value='';document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);draw()}
 draw();setInterval(draw,60000)
 </script></html>
