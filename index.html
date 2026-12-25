@@ -1,9 +1,76 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究助成カレンダー｜アルゴリズム・経済分析・環境政策</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#142d40;font:15px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 5%}header{background:#102e40;color:white;border-top:5px solid #4cdab5}small,footer{color:#506679;font-size:13px}header small{color:#84e9d1;letter-spacing:.1em}h1{font-size:clamp(24px,4vw,38px);margin:10px 0}h2{font-size:20px;margin:26px 0 10px}button,input,select{background:white;border:1px solid #cad6dc;padding:10px 14px;border-radius:8px;font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button:hover{border-color:#00765f}button.on{background:#126758;color:white}nav,section{display:flex;gap:8px;flex-wrap:wrap}input{flex:1;min-width:130px}section{margin-bottom:18px}nav{display:grid;grid-template-columns:repeat(12,1fr)}nav button{padding:8px 0;font-size:13px}nav strong{display:block;font-size:19px}article{background:white;padding:19px;display:grid;align-items:center;grid-template-columns:145px 1fr auto;gap:14px;border-radius:10px;margin:9px 0;border:1px solid #d9e2e5;break-inside:avoid}article.live{border-left:5px solid #14967b}b{font-size:18px}em{color:#066950;background:#e2f7ef;font-size:13px;font-style:normal;padding:3px 8px;border-radius:5px}a{color:#066855;font-weight:bold;text-underline-offset:4px}footer{margin-top:26px}p{margin:4px 0}#stats{color:#b7dfdc} @media(max-width:750px){nav{grid-template-columns:repeat(6,1fr)}article{display:block}article div{margin-bottom:8px}main{padding:20px 4%}article div:first-child br{display:none}article div:first-child>*{margin-right:9px}}@media print{nav,section{display:none}main{padding:0}header{color:black;background:white}}
-#future article{border-left:4px solid #c79844}#future b{font-size:16px}article a{white-space:nowrap}h2{border-top:1px solid #ccd9df;padding-top:16px}#current{border:0;padding:0}article p{font-size:14px;color:#365165}article div:first-child{font-variant-numeric:tabular-nums}article div small{display:inline-block}#switch{display:flex;gap:6px;margin:16px 0 6px}#switch button{flex:1;padding:10px 2px;font-weight:650}#switch strong{margin-left:6px;font-size:18px}.summary{color:#526876;font-size:13px}main{max-width:1190px}h2{margin:14px 0 8px}article{padding:15px 18px}#field,#kind,#region{padding:9px 10px}#reset{font-size:13px}button:focus-visible,a:focus-visible{outline:3px solid #d89040}article.soon{border-left-color:#c64d27}.soon em{color:#9e3617;background:#fff1de}#stats{font-size:13px;margin-top:8px}.on strong{color:white}#annual nav{margin:10px 0}#jump{display:block;margin:24px 0 0 auto}article{overflow-wrap:anywhere}#cards:empty,#future:empty{padding:14px} @media(max-width:650px){#switch button{font-size:13px}#switch strong{display:block}select{flex:1}#query{flex-basis:72%}#field,#kind,#region{font-size:13px;padding:8px 3px}#region{max-width:76px}}@media print{#switch,#jump{display:none}}</style><header><main><small>RESEARCH FUNDING　 /　 2026 — 2027</small><h1>研究助成カレンダー</h1>アルゴリズム・経済分析・環境政策　｜　国内・海外<div id="stats"></div></main></header>
-<main><section><select id="field" aria-label="分野"><option value="">全分野</option><option value="情">アルゴリズム・情報</option><option value="経">経済分析</option><option value="環">環境政策・環境経済（技術含む）</option></select><select aria-label="種類" id="kind"><option value="">全種類</option><option value="研">研究助成</option><option value="共">共同利用・共同研究</option><option value="交">国際交流・会議</option><option value="開">開発・事業化</option><option value="人">研究者支援</option><option value="発">成果公開</option></select><select id="region" aria-label="地域"><option value="">国内外</option><option>国内</option><option>海外</option></select><input id="query" type="search" placeholder="財団名・テーマで検索" aria-label="検索"><button id="reset">リセット</button></section>
-<div id="switch"><button id="nowBtn"></button><button id="newBtn"></button><button id="yearBtn"></button></div><div class="summary">締切は原則、日本時間。応募資格・提出時刻・学内手続きは各リンクでご確認ください。件数は募集回・区分ごとに集計しています。</div><div id="present"><h2 id="current"></h2><div id="cards"></div>
+*{box-sizing:border-box}
+:root{--ink:#152f38;--pine:#00695f;--muted:#526874;--line:#dce5e5}
+body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.6 Arial,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1100px,92%);margin:auto}
+header{position:relative;overflow:hidden;background:linear-gradient(112deg,#102d39,#104849);color:white;padding:36px 0 63px}
+.wave{position:absolute;right:-6%;height:100%;width:67%;top:0;opacity:.27;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.wrap{position:relative;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:#a1e6d0;font:bold 11px Arial;letter-spacing:2.5px}
+h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:.04em;margin:9px 0 2px;line-height:1.36}
+.sub,#stats{color:#d2e8ea;font-size:14px}
+#stats{text-align:right;line-height:1.95;font-size:13px;background:#113c42ce;padding:10px 16px;border-radius:12px;border:1px solid #ffffff30}
+.tools,article{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #112f3e04}
+.tools{position:relative;margin-top:-34px;padding:0 24px;box-shadow:0 6px 18px #16343b09}
+button,input,select{font:inherit;font-size:14px;color:inherit;min-width:0;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #df992b;outline-offset:2px}
+#switch{display:flex;gap:34px;border-bottom:1px solid var(--line)}
+#switch button{padding:17px 4px 14px;font-weight:bold;color:var(--muted);border-bottom:3px solid transparent;font-size:16px}
+#switch .on{color:var(--pine);border-color:var(--pine)}
+strong{display:inline-block;font:bold 14px Arial;border-radius:20px;background:#edf1f3;margin-left:9px;padding:4px 10px}
+.on strong,nav .on{background:var(--pine);color:white}
+section{display:grid;grid-template-columns:2fr 1.3fr 1.25fr .65fr auto;gap:10px;padding:18px 0}
+select,input,nav button{border:1px solid #d5e0e2;border-radius:9px;padding:10px;background:#fcfdfd;width:100%}
+input{cursor:text;padding-left:39px}
+.search{position:relative;display:flex;min-width:0}
+.search svg{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:#617783}
+#reset,#jump{color:var(--pine);font-weight:600}
+button:hover,select:hover{background:#edf8f6}
+.summary,small,footer{color:var(--muted);font-size:13px}
+.summary{margin:16px 2px 0}
+h2{font-size:20px;letter-spacing:.015em;margin:23px 0 10px}
+#current{display:flex;align-items:center;justify-content:space-between}
+#current:after{content:'締切が近い順';font-size:13px;color:var(--muted);font-weight:400}
+article{display:grid;grid-template-columns:140px 1fr auto;align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+article:hover{border-color:#9bbdb9;box-shadow:0 5px 16px #1d48470c}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:12px;display:grid;justify-items:center;gap:3px}
+.date b{font-size:26px;line-height:1.25;letter-spacing:-.02em}
+.date span{font-size:14px}
+em{font-style:normal;font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;background:#edf1f3;color:#49606d;margin-top:4px}
+.live em{background:#e2f6ee;color:#006657}
+.soon em{background:#ffede4;color:#ad3d12}
+.soon .date b{color:#b33d13}
+.meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.meta b{font-size:14px;color:var(--pine);margin-right:6px}
+.meta span{padding:1px 7px;background:#eef3f5;border-radius:5px}
+h3{font-size:19px;line-height:1.48;margin:5px 0}
+p{margin:3px 0;color:#344e5a;font-size:14px}
+article a{color:var(--pine);border:1px solid #acd2cc;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap}
+article a:hover{background:var(--pine);color:white}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
+nav strong{display:block;margin:4px auto 0;width:fit-content}
+#jump{display:block;margin:24px 0 0 auto}
+footer{padding:20px 0 32px;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:920px){section{grid-template-columns:1fr 1fr .7fr auto}.search{grid-column:1/-1}nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){
+header{padding:23px 0 50px}.wrap{display:block}.sub{font-size:12px}#stats{font-size:11px;margin-top:8px;padding:0;background:none;border:0;text-align:left}#stats br{display:none}
+.tools{padding:0 12px;margin-top:-29px}#switch{gap:0}#switch button{flex:1;font-size:13px;padding:11px 0 9px}strong{display:block;width:fit-content;margin:5px auto 0;font-size:13px;padding:3px 10px}
+section{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0}select,input{padding:9px 5px;font-size:14px}input{padding-left:38px;font-size:16px}
+.summary,small{font-size:12px}h2{font-size:17px;margin-top:16px}
+article{display:flex;align-items:stretch;flex-direction:column;gap:11px;padding:15px;margin:10px 0}
+.date{display:flex;align-items:baseline;gap:5px;padding:0 0 11px;border:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.date b{font-size:21px}.date span{font-size:12px}em{margin:0 0 0 auto;padding:3px 8px;font-size:12px}
+h3{font-size:17px}.meta b{width:100%}article a{text-align:center;padding:8px}
+nav button{padding:7px 0}nav{gap:4px}
+}
+@media print{section,#jump{display:none}article{break-inside:avoid}header{color:black;padding:0}.tools{margin:0}.sub,#stats,.brand{color:black}}
+</style><header><svg class="wave" aria-hidden="true" viewBox="0 0 900 240" preserveAspectRatio="none" stroke="#85e8d5" fill="none"><path d="M0 150 C220 170 320 -110 540 85 S850 125 950 10"/><path d="M0 154 C220 162 320 -98 540 89 S850 113 950 16"/><path d="M0 158 C220 154 320 -86 540 93 S850 101 950 22"/><path d="M0 162 C220 146 320 -74 540 97 S850 89 950 28"/><path d="M0 166 C220 138 320 -62 540 101 S850 77 950 34"/><path d="M0 170 C220 130 320 -50 540 105 S850 65 950 40"/><path d="M0 174 C220 122 320 -38 540 109 S850 53 950 46"/><path d="M0 178 C220 114 320 -26 540 113 S850 41 950 52"/><path d="M0 182 C220 106 320 -14 540 117 S850 29 950 58"/><path d="M0 186 C220 98 320 -2 540 121 S850 17 950 64"/><path d="M0 190 C220 90 320 10 540 125 S850 5 950 70"/><path d="M0 194 C220 82 320 22 540 129 S850 -7 950 76"/><path d="M0 198 C220 74 320 34 540 133 S850 -19 950 82"/><path d="M0 202 C220 66 320 46 540 137 S850 -31 950 88"/><path d="M0 206 C220 58 320 58 540 141 S850 -43 950 94"/><path d="M0 210 C220 50 320 70 540 145 S850 -55 950 100"/><path d="M0 214 C220 42 320 82 540 149 S850 -67 950 106"/><path d="M0 218 C220 34 320 94 540 153 S850 -79 950 112"/><path d="M0 222 C220 26 320 106 540 157 S850 -91 950 118"/><path d="M0 226 C220 18 320 118 540 161 S850 -103 950 124"/><path d="M0 230 C220 10 320 130 540 165 S850 -115 950 130"/><path d="M0 234 C220 2 320 142 540 169 S850 -127 950 136"/><path d="M0 238 C220 -6 320 154 540 173 S850 -139 950 142"/><path d="M0 242 C220 -14 320 166 540 177 S850 -151 950 148"/><path d="M0 246 C220 -22 320 178 540 181 S850 -163 950 154"/><path d="M0 250 C220 -30 320 190 540 185 S850 -175 950 160"/><path d="M0 254 C220 -38 320 202 540 189 S850 -187 950 166"/></svg>
+<div class="wrap"><div><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h4m2 0h4"/></svg>RESEARCH FUNDING</div>
+<h1>研究助成カレンダー</h1><div class="sub">アルゴリズム・経済分析・環境政策</div></div><div id="stats"></div></div></header>
+<main><div class="tools"><div id="switch"><button id="nowBtn"></button><button id="newBtn"></button><button id="yearBtn"></button></div>
+<section><label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" placeholder="財団名・テーマで検索" aria-label="検索"></label><select id="field" aria-label="分野"><option value="">全分野</option><option value="情">アルゴリズム・情報</option><option value="経">経済分析</option><option value="環">環境政策・環境経済（技術含む）</option></select><select aria-label="種類" id="kind"><option value="">全種類</option><option value="研">研究助成</option><option value="共">共同利用・共同研究</option><option value="交">国際交流・会議</option><option value="開">開発・事業化</option><option value="人">研究者支援</option><option value="発">成果公開</option></select><select id="region" aria-label="地域"><option value="">国内外</option><option>国内</option><option>海外</option></select><button id="reset">リセット</button></section></div>
+<div class="summary">締切は原則日本時間です。学内締切や応募資格は募集要項をご確認ください。件数は募集回・区分別です。</div><div id="present"><h2 id="current"></h2><div id="cards"></div>
 </div><div id="upcoming"><h2 id="next"></h2><small>募集予定月・要項公開予定と、締切のみ公表された募集です。予定月を締切として集計していません。</small><div id="future"></div></div><div id="annual"><h2>年間の締切月</h2><small>数字は前回実績を含む締切件数。月を選ぶと下の一覧を絞り込み、もう一度押すと全月に戻ります。</small><nav></nav>
 <h2 id="label"></h2><small>「前回」は準備の目安です。締切日が不明の予告は上欄に表示します。時刻は日本時間、学内締切は別途ご確認ください。</small><div id="rows"></div></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button><footer>公開要項を基にした選定リストです。分野は研究テーマとの関連による分類です。各回の条件・提出方法は公式サイトをご確認ください。保存済みのHTMLでは日付と残日数のみ自動更新されます。公募の追加・変更は最新版でご確認ください。</footer></main>
 <script>
@@ -1493,14 +1560,26 @@ const status=([t,,,,,,start])=>t.length===7?(now.slice(0,7)>t?'要再確認':'�
 const match=r=>(!$('#kind').value||r[8]===$('#kind').value)&&(!$('#region').value||r[9]===$('#region').value)&&r[1].includes($('#field').value)&&[...r.slice(0,5),r[1].includes('環')?'環境関連':'',cats[r[8]],r[9]].join(' ').toLowerCase().includes($('#query').value.toLowerCase().trim()),sort=(a,b)=>a[0].padEnd(16,'~').localeCompare(b[0].padEnd(16,'~'));
 let all=data.filter(match).sort(sort),open=all.filter(r=>status(r)==='募集中'),plans=notices.concat(data).filter(r=>match(r)&&!['前回','募集中'].includes(status(r))).sort(sort);
 ['present','upcoming','annual'].forEach((id,i)=>{let b=$(['#nowBtn','#newBtn','#yearBtn'][i]);b.innerHTML=['募集中','予告・要確認','年間締切'][i]+'<strong>'+[open.length,plans.length,all.length][i]+'</strong>';b.className=i===tab?'on':'';b.setAttribute('aria-pressed',i===tab);$('#'+id).hidden=i!==tab;b.onclick=()=>{tab=i;render()}});
-$('#stats').textContent='情報確認 '+checked+'　 /　判定日 '+day+' JST　 /　締切 '+data.length+' 件（前回含む）　 /　月のみの予告 '+notices.length+' 件';
-function card(r){let [t,f,o,n,h,u,start,caption]=r,st=status(r),live=st==='募集中',notice=t.length===7;
-return '<article class="'+(live?(diff(r)<=7?'live soon':'live'):'')+'"><div><small>'+st+(notice?'':'・締切')+'</small><br><b>'+t.slice(0,10).replaceAll('-','.')+'</b><br><small>'+(notice?'締切未発表':t.slice(11)|| (o==='G-7奨学財団'?'消印有効':'時刻要確認'))+'</small><br>'+(live?'<em>'+(diff(r)?'あと '+diff(r)+' 日':'本日締切')+'</em>':'')+'</div><div><small>'+o+'　/　'+cats[r[8]]+'　/　'+r[9]+'・'+({情:'情報',経:'経済',情経:'情報・経済',環:'環境関連',情環:'情報・環境',経環:'経済・環境',情経環:'情報・経済・環境'})[f]+'</small><br><b>'+n+'</b><p>'+h+'</p>'+(notice?(()=>{let prev=data.find(x=>x[2]===o&&x[3]===n);return prev?'<small>前回締切 '+prev[0]+'</small>':''})():'')+(start?'<small>'+(caption||'受付開始 '+start)+'</small>':'')+'</div><a target="_blank" rel="noopener" href="'+u+'">募集情報 ↗</a></article>'}
+$('#stats').innerHTML='情報確認 '+checked.replaceAll('-','.')+'　<br>本日 '+day.replaceAll('-','.')+' JST';
+function card(r){
+let [t,f,o,n,h,u,start,caption]=r,st=status(r),live=st==='募集中',notice=t.length===7;
+let prev=notice&&data.find(x=>x[2]===o&&x[3]===n);
+let badge=live?(diff(r)?'あと '+diff(r)+' 日':'本日締切'):st;
+let detail=notice?'締切未発表':t.slice(11)||(o==='G-7奨学財団'?'消印有効':'時刻要確認');
+let when=notice?+t.slice(5,7)+'月':+t.slice(5,7)+'/'+t.slice(8,10)+' <span>('+ '日月火水木金土'[new Date(t.slice(0,10)).getUTCDay()]+')</span>';
+let tags=[cats[r[8]],r[9],...[...f].map(x=>({情:'情報',経:'経済',環:'環境'})[x])];
+return `<article class="${live?(diff(r)<=7?'live soon':'live'):''}">
+<div class="date"><small>${t.slice(0,4)}年${notice?'':' 締切'}</small><b>${when}</b><small>${detail}</small><em>${badge}</em></div>
+<div><div class="meta"><b>${o}</b>${tags.map(x=>'<span>'+x+'</span>').join('')}</div>
+<h3>${n}</h3><p>${h}</p>${prev?'<small>前回締切 '+prev[0]+'</small>':''}
+${start?'<small>'+(caption||'受付開始 '+start)+'</small>':''}</div>
+<a target="_blank" rel="noopener" href="${u}">募集情報　↗</a></article>`}
 $('#next').textContent='公募予告・受付日要確認　'+plans.length+' 件';$('#future').innerHTML=plans.map(card).join('')||'該当する予告はありません。';
 $('#current').textContent='募集中　'+open.length+' 件';$('#cards').innerHTML=open.map(card).join('')||'掲載中の条件に該当する公募はありません。';
 $('nav').replaceChildren();for(let i=1;i<=12;i++){let b=document.createElement('button');b.innerHTML=i+'月<strong>'+all.filter(r=>mo(r)==i).length+'</strong>';b.className=month===i?'on':'';b.setAttribute('aria-pressed',month===i);b.onclick=()=>{month=month===i?0:i;render()};$('nav').append(b)}
 let list=all.filter(r=>!month||mo(r)==month).sort((a,b)=>mo(a)-mo(b)||a[0].slice(8).localeCompare(b[0].slice(8)));$('#label').textContent=(month?month+'月':'全月')+'の一覧　'+list.length+' 件';$('#rows').innerHTML=list.map(card).join('')||'該当する掲載はありません。'}
 $('#kind').onchange=$('#region').onchange=$('#field').onchange=$('#query').oninput=()=>{month=0;render()};$('#reset').onclick=()=>{tab=0;$('#kind').value=$('#region').value=$('#query').value=$('#field').value='';month=0;render()};render();setInterval(render,60000)
 </script></html>
+
 
 
