@@ -1,9 +1,81 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国際会議カレンダー</title>
-<style>*{box-sizing:border-box}body{background:#f4f6fb;color:#16243d;font:14px/1.6 system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums;margin:0 auto;padding:32px 4%;max-width:1230px}header{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(112deg,#101f40,#263e81);color:white;padding:32px 38px}svg{position:absolute;right:0;bottom:0;width:56%;z-index:-1}header small{color:#91e7df;letter-spacing:3px;font:bold 11px system-ui}h1{font-size:clamp(24px,3vw,36px);letter-spacing:.04em;margin:9px 0}#lead{color:#d2def8;font-size:13px}a{text-decoration:none;color:#344fb5}a:hover{text-decoration:underline}header a{float:right;color:white;background:#132852ab;border:1px solid #ffffff55;border-radius:30px;padding:6px 16px;font-size:13px}nav,section{display:flex;gap:8px}nav{margin:20px 0 16px;overflow:auto}button,input,select{font:inherit;border:1px solid #dae0eb;background:white;padding:10px 14px;border-radius:11px;color:#384964;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:#7f93df}nav button{flex:none;border:0;background:transparent;font-weight:600}nav span{padding:2px 7px;border-radius:8px;background:#8493af20;margin-left:6px;font-size:12px}nav .on{background:#354fbd;color:white}nav .on span{background:#ffffff30}input{flex:1}#counter{display:block;margin:18px 2px 10px;color:#617089}article{background:white;border:1px solid #e1e6f0;box-shadow:0 3px 10px #12214b04;display:grid;grid-template-columns:1fr 1.1fr 1.7fr 1.1fr;align-items:center;gap:18px;margin-bottom:12px;border-radius:17px;padding:20px 24px}article:hover{border-color:#a6b7e4}article a{font:bold 20px system-ui;color:#132446}i{font:14px system-ui;color:#7385ac}em{display:inline-block;font:600 12px system-ui;color:#3957af;background:#edf2ff;padding:4px 9px;border-radius:7px;margin-top:7px}article small,footer small{font-size:12px;color:#596982}.due{display:block;color:#17584f;background:#e9f8f4;border-radius:12px;padding:10px 14px}.due b{display:block;font-size:21px;line-height:1.4}.due small{color:inherit}.due.off{background:#f3f5fa;color:#50617e}.due.soon{color:#a03c18;background:#fff1e6}section+small,footer{font-size:13px}dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}dt{display:flex;justify-content:space-between;color:#64718b;font-size:13px}dt b{color:#223353}aside{grid-column:1/-1;border-top:1px solid #edf0f7;padding-top:10px;color:#536580;font-size:13px}footer{margin:30px 0}footer a{margin-right:12px}
-@media(max-width:1070px){article{grid-template-columns:1fr 1fr}section{flex-wrap:wrap}input{flex-basis:100%}}
-@media(max-width:640px){body{padding:14px}header{padding:21px 16px}header a{font-size:11px;padding:4px 8px}header small{letter-spacing:1px;font-size:9px}svg{width:80%;opacity:.55}nav{flex-wrap:wrap;gap:3px;margin:12px 0}button,select{padding:8px;font-size:13px}section{display:grid;grid-template-columns:1fr 1fr}input{grid-column:1/-1;font-size:16px}article{padding:15px;gap:12px;grid-template-columns:1fr 1.15fr}article a{font-size:18px}.due{padding:9px}.due b{font-size:18px}dl,article div:last-of-type{grid-column:1/-1}article div:last-of-type br{display:none}article div:last-of-type b{margin:0 8px}dt{justify-content:start;gap:10px}}nav{flex-wrap:wrap}#family{min-width:100px}#directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:16px 0}#directory div{border-radius:14px;background:white;border:1px solid #dfe6f2;padding:15px}#directory a{display:inline-block;padding:3px 7px;margin:3px 2px;background:#f2f5fc;color:#374f91;border-radius:5px;font-size:13px}#directory a:hover{background:#e1ebff}#directory b{display:block;margin-bottom:6px}#directory small{float:right}#hint{color:#52617c}#hint button{padding:4px 9px;margin:4px}input{min-width:145px}@media(max-width:1120px){section{flex-wrap:wrap}input{flex-basis:100%}}@media(max-width:640px){#reset{grid-column:1/-1}nav button{font-size:12px;padding:7px}} </style><header><svg aria-hidden="true" viewBox="0 0 600 200" fill="none" stroke="#70e9f3" stroke-opacity=".34"><path d="M0 220 C180 -100 330 330 610 20"/><path d="M0 223 C180 -90 330 327 610 15"/><path d="M0 226 C180 -80 330 324 610 10"/><path d="M0 229 C180 -70 330 321 610 5"/><path d="M0 232 C180 -60 330 318 610 0"/><path d="M0 235 C180 -50 330 315 610 -5"/><path d="M0 238 C180 -40 330 312 610 -10"/><path d="M0 241 C180 -30 330 309 610 -15"/><path d="M0 244 C180 -20 330 306 610 -20"/><path d="M0 247 C180 -10 330 303 610 -25"/><path d="M0 250 C180 0 330 300 610 -30"/><path d="M0 253 C180 10 330 297 610 -35"/><path d="M0 256 C180 20 330 294 610 -40"/><path d="M0 259 C180 30 330 291 610 -45"/><path d="M0 262 C180 40 330 288 610 -50"/><path d="M0 265 C180 50 330 285 610 -55"/><path d="M0 268 C180 60 330 282 610 -60"/><path d="M0 271 C180 70 330 279 610 -65"/><path d="M0 274 C180 80 330 276 610 -70"/><path d="M0 277 C180 90 330 273 610 -75"/><path d="M0 280 C180 100 330 270 610 -80"/><path d="M0 283 C180 110 330 267 610 -85"/><path d="M0 286 C180 120 330 264 610 -90"/><path d="M0 289 C180 130 330 261 610 -95"/><path d="M0 292 C180 140 330 258 610 -100"/><path d="M0 295 C180 150 330 255 610 -105"/></svg><a href="./">研究助成 ↗</a><small>CONFERENCE CALENDAR</small><h1>国際会議カレンダー</h1><div id="lead"></div></header>
-<nav id="tabs"></nav><section><input id="q" placeholder="会議名・都市・キーワード" aria-label="検索"><select aria-label="領域" id="family"><option value="">TCS ＋ AI</option><option>TCS</option><option>AI</option></select><select aria-label="分野" id="field"><option value="">すべての分野</option></select><select aria-label="並び順" id="sort"><option>次の投稿締切順</option><option>開催日順</option><option>採否通知順</option><option>本文締切順</option></select><select aria-label="月" id="month"><option value="">全月</option></select><button id="reset">リセット</button></section>
-<small id="counter"></small><div id="hint"></div><main id="list"></main><div id="directory"></div><footer>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a><br><small>資料更新 2026/12/25 · 提供リスト・Friedetzky・各会議の公開情報を使用。学習理論・ゲーム理論は両領域に表示。日付は主催者表記。時刻不明の投稿は当日中「要確認」とし、開催区分は日本の日付で判定。月は選択した並び順の基準日で絞り込みます。最新の要項は会議名からご確認ください。</small></footer><script>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国際会議カレンダー｜理論計算機科学・人工知能・ゲーム理論</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f38;--pine:#00695f;--muted:#526874;--line:#dce5e5}
+body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.6 Arial,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1100px,92%);margin:auto}
+header{position:relative;overflow:hidden;background:linear-gradient(112deg,#102d39,#104849);color:white;padding:36px 0 63px}
+.wave{position:absolute;right:-6%;height:100%;width:67%;top:0;opacity:.27;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.wrap{position:relative;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:#a1e6d0;font:bold 11px Arial;letter-spacing:2.5px}
+h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:.04em;margin:9px 0 2px;line-height:1.36}
+.sub,#stats{color:#d2e8ea;font-size:14px}
+#stats{text-align:right;line-height:1.95;font-size:13px;background:#113c42ce;padding:10px 16px;border-radius:12px;border:1px solid #ffffff30}
+.tools,article{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 8px #112f3e04}
+.tools{position:relative;margin-top:-34px;padding:0 24px;box-shadow:0 6px 18px #16343b09}
+button,input,select{font:inherit;font-size:14px;color:inherit;min-width:0;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #df992b;outline-offset:2px}
+#switch{display:flex;gap:34px;border-bottom:1px solid var(--line)}
+#switch button{padding:17px 4px 14px;font-weight:bold;color:var(--muted);border-bottom:3px solid transparent;font-size:16px}
+#switch .on{color:var(--pine);border-color:var(--pine)}
+strong{display:inline-block;font:bold 14px Arial;border-radius:20px;background:#edf1f3;margin-left:9px;padding:4px 10px}
+.on strong,nav .on{background:var(--pine);color:white}
+section{display:grid;grid-template-columns:2fr 1.3fr 1.25fr .65fr auto;gap:10px;padding:18px 0}
+select,input,nav button{border:1px solid #d5e0e2;border-radius:9px;padding:10px;background:#fcfdfd;width:100%}
+input{cursor:text;padding-left:39px}
+.search{position:relative;display:flex;min-width:0}
+.search svg{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:#617783}
+#reset,#jump{color:var(--pine);font-weight:600}
+button:hover,select:hover{background:#edf8f6}
+.summary,small,footer{color:var(--muted);font-size:13px}
+.summary{margin:16px 2px 0}
+h2{font-size:20px;letter-spacing:.015em;margin:23px 0 10px}
+#current{display:flex;align-items:center;justify-content:space-between}
+#current:after{content:'締切が近い順';font-size:13px;color:var(--muted);font-weight:400}
+article{display:grid;grid-template-columns:140px 1fr auto;align-items:center;padding:21px 24px 21px 12px;gap:24px;margin:12px 0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+article:hover{border-color:#9bbdb9;box-shadow:0 5px 16px #1d48470c}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:12px;display:grid;justify-items:center;gap:3px}
+.date b{font-size:26px;line-height:1.25;letter-spacing:-.02em}
+.date span{font-size:14px}
+em{font-style:normal;font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;background:#edf1f3;color:#49606d;margin-top:4px}
+.live em{background:#e2f6ee;color:#006657}
+.soon em{background:#ffede4;color:#ad3d12}
+.soon .date b{color:#b33d13}
+.meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.meta b{font-size:14px;color:var(--pine);margin-right:6px}
+.meta span{padding:1px 7px;background:#eef3f5;border-radius:5px}
+h3{font-size:19px;line-height:1.48;margin:5px 0}
+p{margin:3px 0;color:#344e5a;font-size:14px}
+article a{color:var(--pine);border:1px solid #acd2cc;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap}
+article a:hover{background:var(--pine);color:white}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
+nav strong{display:block;margin:4px auto 0;width:fit-content}
+#jump{display:block;margin:24px 0 0 auto}
+footer{padding:20px 0 32px;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:920px){section{grid-template-columns:1fr 1fr .7fr auto}.search{grid-column:1/-1}nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){
+header{padding:23px 0 50px}.wrap{display:block}.sub{font-size:12px}#stats{font-size:11px;margin-top:8px;padding:0;background:none;border:0;text-align:left}#stats br{display:none}
+.tools{padding:0 12px;margin-top:-29px}#switch{gap:0}#switch button{flex:1;font-size:13px;padding:11px 0 9px}strong{display:block;width:fit-content;margin:5px auto 0;font-size:13px;padding:3px 10px}
+section{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0}select,input{padding:9px 5px;font-size:14px}input{padding-left:38px;font-size:16px}
+.summary,small{font-size:12px}h2{font-size:17px;margin-top:16px}
+article{display:flex;align-items:stretch;flex-direction:column;gap:11px;padding:15px;margin:10px 0}
+.date{display:flex;align-items:baseline;gap:5px;padding:0 0 11px;border:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.date b{font-size:21px}.date span{font-size:12px}em{margin:0 0 0 auto;padding:3px 8px;font-size:12px}
+h3{font-size:17px}.meta b{width:100%}article a{text-align:center;padding:8px}
+nav button{padding:7px 0}nav{gap:4px}
+}
+@media print{section,#jump{display:none}article{break-inside:avoid}header{color:black;padding:0}.tools{margin:0}.sub,#stats,.brand{color:black}}
+#switch{gap:clamp(12px,3vw,34px);overflow:auto}#switch button{white-space:nowrap;flex:none}#current:after{content:attr(data-order)}section{grid-template-columns:2fr .9fr 1.25fr 1.15fr auto}footer a,#directory a{color:var(--pine);margin-right:12px}#directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}#directory div{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}#directory b{display:block}#directory small{float:right}#directory a{display:inline-block;background:#eef7f5;border-radius:6px;text-decoration:none;margin:6px 5px 0 0;padding:2px 7px}#directory a:hover{background:#d5f1ea}#hint button{color:var(--pine);font-weight:bold}#annual[hidden],nav[hidden]{display:none}.details{display:flex;flex-wrap:wrap;gap:2px 16px}#stats a{color:#bcf4e0}h3{font-size:21px}.meta span{font-size:12px}.jst{color:var(--pine);font-weight:bold}
+@media(max-width:920px){section{grid-template-columns:1fr 1fr 1fr auto}#switch{gap:14px;flex-wrap:wrap;row-gap:0}#switch button{padding:10px 1px}}
+@media(max-width:720px){section{grid-template-columns:repeat(2,minmax(0,1fr))}#switch{display:grid;grid-template-columns:repeat(4,1fr);gap:0}#switch button{font-size:12px}#stats{display:block}.date{gap:6px}.date b{font-size:20px}.details{font-size:13px}#current:after{font-size:11px}}
+</style><header><svg class="wave" aria-hidden="true" viewBox="0 0 900 240" preserveAspectRatio="none" stroke="#85e8d5" fill="none"><path d="M0 150 C220 170 320 -110 540 85 S850 125 950 10"/><path d="M0 154 C220 162 320 -98 540 89 S850 113 950 16"/><path d="M0 158 C220 154 320 -86 540 93 S850 101 950 22"/><path d="M0 162 C220 146 320 -74 540 97 S850 89 950 28"/><path d="M0 166 C220 138 320 -62 540 101 S850 77 950 34"/><path d="M0 170 C220 130 320 -50 540 105 S850 65 950 40"/><path d="M0 174 C220 122 320 -38 540 109 S850 53 950 46"/><path d="M0 178 C220 114 320 -26 540 113 S850 41 950 52"/><path d="M0 182 C220 106 320 -14 540 117 S850 29 950 58"/><path d="M0 186 C220 98 320 -2 540 121 S850 17 950 64"/><path d="M0 190 C220 90 320 10 540 125 S850 5 950 70"/><path d="M0 194 C220 82 320 22 540 129 S850 -7 950 76"/><path d="M0 198 C220 74 320 34 540 133 S850 -19 950 82"/><path d="M0 202 C220 66 320 46 540 137 S850 -31 950 88"/><path d="M0 206 C220 58 320 58 540 141 S850 -43 950 94"/><path d="M0 210 C220 50 320 70 540 145 S850 -55 950 100"/><path d="M0 214 C220 42 320 82 540 149 S850 -67 950 106"/><path d="M0 218 C220 34 320 94 540 153 S850 -79 950 112"/><path d="M0 222 C220 26 320 106 540 157 S850 -91 950 118"/><path d="M0 226 C220 18 320 118 540 161 S850 -103 950 124"/><path d="M0 230 C220 10 320 130 540 165 S850 -115 950 130"/><path d="M0 234 C220 2 320 142 540 169 S850 -127 950 136"/><path d="M0 238 C220 -6 320 154 540 173 S850 -139 950 142"/><path d="M0 242 C220 -14 320 166 540 177 S850 -151 950 148"/><path d="M0 246 C220 -22 320 178 540 181 S850 -163 950 154"/><path d="M0 250 C220 -30 320 190 540 185 S850 -175 950 160"/><path d="M0 254 C220 -38 320 202 540 189 S850 -187 950 166"/></svg>
+<div class="wrap"><div><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h4m2 0h4"/></svg>CONFERENCE CALENDAR</div>
+<h1>国際会議カレンダー</h1><div class="sub">理論計算機科学・人工知能・ゲーム理論</div></div><div id="stats"></div></div></header>
+<main><div class="tools"><div id="switch"></div><section><label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="q" type="search" placeholder="会議名・都市・キーワード" aria-label="検索"></label><select id="family" aria-label="領域"><option value="">TCS ＋ AI</option><option>TCS</option><option>AI</option></select><select id="field" aria-label="分野"><option value="">全分野</option></select><select id="sort" aria-label="並び順・集計基準"><option>投稿締切順</option><option>開催日順</option><option>採否通知順</option><option>本文締切順</option><option>要旨締切順</option><option>最終稿順</option></select><button id="reset">リセット</button></section></div>
+<div class="summary">日付は主催者表記です。締切時刻が分かる場合は日本時間も併記します。要旨には事前登録を含みます。</div>
+<div id="annual" hidden><h2>年間スケジュール</h2><small id="legend"></small><nav id="months"></nav></div>
+<h2 id="current"></h2><div id="hint"></div><div id="list"></div><div id="directory"></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button>
+<footer>資料更新 2026/12/25　｜　学習理論・ゲーム理論は両領域に表示。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
 const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
 WG|グラフ|270131|270205|270409|270510|270616|18|Schloss Schney|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
 CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|計算量|A
@@ -85,7 +157,7 @@ IROS|ロボット||270301|||270927|1001||www.ieee-ras.org/event/2027-ieee-rsj-in
 ICCV|画像認識|||||271003|07|Hong Kong|iccv.thecvf.com/Conferences/2027|投稿締切は未確認
 ECML-PKDD|機械学習|||||270830|0903|Eindhoven|ecmlpkdd.org/2027/|投稿締切は未確認
 RecSys|情報検索|||||270823|27|Honolulu|recsys.acm.org/recsys27/|投稿締切は未確認`;
-const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','締切後・開催前','開催中','過去','日程一覧','調査候補','開催日のみ'],rows=raw.split('\n').map(x=>x.split('|'));
+const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ'],rows=raw.split('\n').map(x=>x.split('|'));
 const catalog=`計算理論 FSTTCS FOCS ITCS APPROX RANDOM COCOON MFCS CSR LATIN TAMC TCS ICTCS SOFSEM CATS DLT CIAA AFL DCM MCU DCFS NCMA LATA UC CiE STACS CCC
 アルゴリズム ESA ISAAC IPEC WADS SWAT WAOA ALENEX ANALCO SOSA SODA SEA CIAC IWOCA AofA FUN ALGOSENSORS ATMOS FAW AAIM AAAC WALCOM COCOA CALDAM MAPSP IPCO ISCO SPAA OPTIMA MIP MISTA
 グラフ WG GD EuroComb LAGOS GROW ICGT GRADES GASCom CANADAM FPSAC
@@ -115,7 +187,7 @@ const groups=catalog.split('\n').map(l=>l.split(' ')), dated=new Set(rows.filter
 const pending=groups.flatMap(([f,...names])=>names.filter(n=>!dated.has(n.toUpperCase())).map(n=>[n,f]));
 function match(f){let idx=groups.findIndex(g=>g[0]==f);return (!$('family').value||($('family').value=='AI'?idx>=12:idx<=13))&&(!$('field').value||$('field').value==f)}
 for(let f of new Set([...groups.map(g=>g[0]),...rows.map(x=>x[1])]))$('field').add(new Option(f,f))
-for(let i=1;i<=12;i++)$('month').add(new Option(i+'月',String(i).padStart(2,'0')))
+let month=0;
 let tab=0;
 function draw(){
 let now=Date.now(),today=new Date(now+32400000).toISOString().slice(2,10).replaceAll('-',''),order=$('sort').selectedIndex;
@@ -124,26 +196,39 @@ let all=rows.map(r=>{
 let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
 function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
 function open(d){return d&&(z?now<time(d):today<=d)}
-let next=open(a)?a:open(p)?p:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:y<today.slice(0,2)?3:1,key=[next||p,s,v,p][order]||'';
+let next=open(a)?a:open(p)?p:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:y<today.slice(0,2)?3:1,key=[next||p,s,v,p,a,c][order]||'';
 let j=next&&z?new Date(time(next)+32400000).toISOString().slice(5,16).replace('T',' ').replace('-','/'):'';
 let md=d=>d?dt(d).slice(5):'—',left=next?Math.ceil(((z?time(next):Date.parse(dt(next).replaceAll('/','-')+'T23:59:59+09:00'))-now)/86400000):0;
 let range=dt(s)+(s&&e!==s.slice(-2)?'–'+(e.length==4?e.slice(0,2)+'/':'')+e.slice(-2):'');
-return {status,key,r,html:'<article><div><a target="_blank" rel="noopener" href="https://'+u+'">'+n+' 20'+y+' <i>↗</i></a><br><em>'+f+'</em></div><div class="due '+(!next?'off':left<=7?'soon':'')+'">'+(next?'<small>'+(next==a?'要旨締切':a?'登録者向け本文':'本文締切')+' · '+(left<=1?'24時間以内':'あと'+left+'日')+'</small><b>'+dt(next)+'</b><small>'+(j?'日本 '+j+'<br>原時刻 23:59 '+(z=='A'?'AoE':'UTC'):'時刻要確認')+'</small>':'<small>'+(labels[status]||'開催日あり')+'</small><b>'+(p?dt(p):'未確認')+'</b><small>本文締切</small>')+'</div><dl>'+[a,p,v,c].map((d,i)=>'<dt>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(d&&d.slice(0,2)!=y?dt(d):md(d))+'</b></dt>').join('')+'</dl><div><small>開催日</small><br><b>'+range+'</b><br>'+l+'</div>'+(m?'<aside>'+m+'</aside>':'')+'</article>'}
-})
-$('tabs').innerHTML=labels.map((x,i)=>'<button class="'+(i==tab?'on':'')+'" onclick="tab='+i+';draw()">'+x+'<span>'+(i==5?waiting.length:all.filter(t=>match(t.r[1])&&(i==4||t.status==i)).length)+'</span></button>').join('')
-let result=all.filter(t=>(tab==4||t.status==tab)&&match(t.r[1])&&(!$('month').value||t.key.slice(2,4)==$('month').value)&&(t.r.join(' ')+' '+(t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2))).toLowerCase().includes($('q').value.trim().toLowerCase())).sort((a,b)=>(a.key||'999999').localeCompare(b.key||'999999')*(tab==3?-1:1))
-$('lead').textContent='日程 '+rows.length+' 件 · 調査候補 '+pending.length+' 候補　／　'+new Date(now+32400000).toISOString().slice(0,10)+' JST'
-$('counter').textContent=result.length+' 件表示　·　要旨は事前登録を含む　·　— は記載なし'
+
+const d=tab===4?key:next||s||p, day=d?'日月火水木金土'[new Date(dt(d).replaceAll('/','-')).getUTCDay()]:'';
+const kind=d&&d===next?(next===a?'要旨締切':'本文締切'):tab===4?['本文締切','開催日','採否通知','本文締切','要旨締切','最終稿'][order]:s?'開催日':'本文締切';
+let badge=next&&(tab!==4||d===next)?(left<=1?'24時間以内':'あと '+left+' 日'):labels[status];
+if(next&&!z&&next===today)badge='本日・時刻要確認';
+let detail=next===d&&next?(z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認'):'';
+let line=next?(next===a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z==='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認'):'';
+return {r,key,status,html:'<article class="'+(next?(left<=7?'live soon':'live'):'')+'"><div class="date"><small>'+(d?'20'+d.slice(0,2)+'年 ':'')+kind+'</small><b>'+(d?+d.slice(2,4)+'/'+d.slice(4)+' <span>('+day+')</span>':'未確認')+'</b><small>'+detail+'</small><em>'+badge+'</em></div><div><div class="meta"><b>'+f+'</b><span>'+(status===1?'締切後・開催前':labels[status])+'</span>'+(l?'<span>'+l+'</span>':'')+'</div><h3>'+n+' 20'+y+'</h3><p class="details">'+[a,p,v,c].map((x,i)=>'<span>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(x&&x.slice(0,2)!==y?dt(x):md(x))+'</b></span>').join('')+'</p><p>開催 '+range+'</p>'+(line?'<p class="jst">'+line+'</p>':'')+(m?'<small>'+m+'</small>':'')+'</div><a target="_blank" rel="noopener" href="https://'+u+'">公式サイト　↗</a></article>'}
+}).filter(t=>match(t.r[1])&&(t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).toLowerCase().includes(query));
+$('stats').innerHTML='日程 '+rows.length+' 件　／　'+dt(today)+' JST<br><a href="https://teha1991.github.io/research-grants/">研究助成カレンダー ↗</a>';
+$('switch').innerHTML=[0,1,2,6,4,3,5].map(i=>'<button class="'+(tab===i?'on':'')+'" aria-pressed="'+(tab===i)+'" onclick="tab='+i+';month=0;draw()">'+labels[i]+' <strong>'+(i===5?waiting.length:all.filter(t=>i===4||t.status===i).length)+'</strong></button>').join('');
+$('annual').hidden=tab!==4;
+$('sort').disabled=tab===5;
+let by=$('sort').selectedOptions[0].text;
+$('legend').textContent=by.slice(0,-1)+'の月別件数（過去年を含む）。もう一度押すと全月に戻ります。未確認の日付は全月にのみ表示します。';
+let mo=t=>+t.key.slice(2,4);
+$('months').innerHTML=Array.from({length:12},(_,k)=>k+1).map(i=>'<button aria-pressed="'+(month===i)+'" class="'+(month===i?'on':'')+'" onclick="month=month==='+i+'?0:'+i+';draw()">'+i+'月<strong>'+all.filter(t=>mo(t)===i).length+'</strong></button>').join('');
+let result=all.filter(t=>(tab===4||tab===t.status)&&(!month||mo(t)===month)).sort((a,b)=>!a.key?1:!b.key?-1:a.key.localeCompare(b.key)*(tab===3?-1:1));
+$('current').textContent=(month?month+'月の':'')+(tab===1?'締切後・開催前':labels[tab])+'　'+(tab===5?waiting.length:result.length)+' 件';
+$('current').dataset.order=tab===5?'分野別':by;
 $('directory').innerHTML='';
-$('month').disabled=$('sort').disabled=tab==5;
-$('hint').innerHTML=tab==5?'2027年の日程を未収録の候補です。略称を押すと募集要項をウェブ検索します。併催・隔年開催・休止の可能性がある会議やワークショップも含みます。':query&&waiting.length?'<button onclick="tab=5;draw()">調査候補も見る（'+waiting.length+'）</button>':'';
+$('hint').innerHTML=tab==5?'2027年の日程を未収録の候補です。略称を押すと募集要項をウェブ検索します。併催・隔年開催・休止の可能性がある会議やワークショップも含みます。':query&&waiting.length?'<button onclick="tab=5;month=0;draw()">調査候補も見る（'+waiting.length+'）</button>':'';
 if(tab==5){
-$('counter').textContent=waiting.length+' 候補 · 締切件数には含みません';
+
 $('list').innerHTML=waiting.length?'':'該当する候補はありません。';
 $('directory').innerHTML=groups.map(([f])=>{let a=waiting.filter(t=>t[1]==f);return !a.length?'':'<div><small>'+a.length+'</small><b>'+f+'</b>'+a.map(([n])=>'<a href="https://www.google.com/search?q='+encodeURIComponent(n+' 2027 '+f+' conference call for papers')+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'</div>'}).join('');return}
 $('list').innerHTML=result.map(t=>t.html).join('')||'該当する会議はありません。'
 }
-document.querySelectorAll('input,select').forEach(x=>x.oninput=draw);$('family').oninput=()=>{$('field').value='';draw()};$('field').oninput=()=>{if($('field').value&&!match($('field').value))$('family').value='';draw()}
-$('reset').onclick=()=>{$('q').value='';$('family').value='';document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);draw()}
-draw();setInterval(draw,30000)
+document.querySelectorAll('input,select').forEach(x=>x.oninput=()=>{month=0;draw()});$('family').oninput=()=>{$('field').value='';draw()};$('field').oninput=()=>{if($('field').value&&!match($('field').value))$('family').value='';draw()}
+$('reset').onclick=()=>{month=0;tab=0;$('q').value='';$('family').value='';document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);draw()}
+draw();setInterval(draw,60000)
 </script></html>
