@@ -111,6 +111,7 @@ article.picked{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
 <div id="annual" hidden><h2>年間スケジュール</h2><small id="legend"></small><nav id="months"></nav></div>
 <h2 id="current"></h2><div id="hint"></div><div id="list"></div><div id="directory"></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button>
 <footer>資料更新 2026/12/25　｜　複数分野に該当する会議は各分野に表示し、総件数では同じ開催回を1件と数えます。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
+// 2026-12-25 JST: January CFP review (IJCAI, ACL, ICDCS, ICML, SIGIR, ICWSM, ISIT, EuroCG, SPAA, LICS, CAV, GECCO, KDD, WG, Oligo). CIAC official site unavailable. Next: outstanding Jan-Feb dates.
 const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
 WG|グラフ|270131|270205|270409|270510|270616|18|Schloss Schney|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
 CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|International Conference on Algorithms and Complexity · 計算量・グラフアルゴリズム|A
@@ -149,8 +150,8 @@ ICDCS|分散|251205|251212|||260720|24|Gwangju|icdcs2026.icdcs.org|
 STOC|計算理論||251104|||260622|26|Salt Lake City|acm-stoc.org/stoc2026/stoc2026-cfp.html|
 SIROCCO|分散|251102|251109|||260609|11|Durham|sirocco2026.webspace.durham.ac.uk|
 ICDCS|分散|270106|270113|270418||270705|08|Melbourne|icdcs2027.icdcs.org/calls/call-for-research-papers/|事前登録必須|A
-EuroCG|幾何||270117|||270407|09|Norrköping|eurocg2027.on.liu.se/call-for-contribution/|非アーカイブ・拡張要旨
-SPAA|分散|270122|270129|||270605|11|Atlanta|spaa.acm.org|第2期・FCRC全体の会期
+EuroCG|幾何||270117|270303|270324|270407|09|Norrköping|eurocg2027.on.liu.se/call-for-contribution/|非アーカイブ・拡張要旨|A
+SPAA|分散|270122|270129|270410||270605|11|Atlanta|spaa.acm.org/spaa-2027-call-for-papers/|第2期・FCRC全体の会期|A
 CCC|計算理論||270205|||270719|22|Seattle|computationalcomplexity.org/Archive/2027/cfp.html|計算量理論|A
 SEA|アルゴリズム|270205|270212|270414||270721|23|Karlsruhe|sea2027.iti.kit.edu/|実験アルゴリズム
 ICALP|計算理論||270210|270420||270705|09|Kraków|2027.icalp.org/home/|Track A・B（冬期）|A
@@ -158,7 +159,7 @@ CPM|文字列||270212|270405||270616|18|London|cpm2027.github.io/|第2期・新�
 WORDS|文字列||270219|||270614|17|London|sites.google.com/view/words2027/|組合せ論
 EuroComb|グラフ||270322|270510||270823|27|Leipzig|www.mis.mpg.de/events/series/european-conference-on-combinatorics-graph-theory-and-applications-eurocomb27|拡張要旨
 STOC|計算理論||261102|270201||270606|11|Atlanta|acm-stoc.org/stoc2027/|理論計算機科学|A
-LICS|論理・検証|270114|270121|||270621|24|Montréal|lics.siglog.org/lics27/|タイトルと短い要旨を事前提出
+LICS|論理・検証|270114|270121|270415||270621|24|Montréal|lics.siglog.org/lics27/cfp.php|タイトルと短い要旨を事前提出|A
 SoCG|幾何|261125|261202|||270621|25|Bengaluru|socg27.hotcrp.com/|計算幾何・CG Week|A
 FSCD|論理・検証|270419|270426|270628||270823|26|Nijmegen|fscd-conference.org/news/fscd-2027-cfp/|計算と演繹
 CAV|論理・検証||270120|270423||270719|23|Amsterdam|conferences.i-cav.org/2027/|形式検証|A
@@ -178,7 +179,7 @@ CVPR|画像認識|261110|261116|||270620|25|Seattle|cvpr.thecvf.com/Conferences/
 ICANN|機械学習||270316|270602||270824|27|Linköping|e-nns.org/icann2027/call-for-papers/|要旨・論文共通|A
 KR|推論・計画|270423|270428|270630||270921|24|Buenos Aires|kr.org/KR2027/call_main_track.html|知識表現・推論|A
 ICWSM|データマイニング||270115|270315||||Edinburgh|www.icwsm.org/2027/submit/|第3期・新規論文可、開催日要確認|A
-GECCO|進化計算|270118|270125|270319||270712|16||gecco-2027.sigevo.org/Important-Dates|遺伝的アルゴリズム
+GECCO|進化計算|270118|270125|270319|270409|270712|16|Kraków|gecco-2027.sigevo.org/Important-Dates|遺伝的アルゴリズム
 ICDM|データマイニング||270606|||271115|18||icdm2027.org/|Full Paper
 INTERSPEECH|音声・音楽||270209|270602|270609|270829|0902|São Paulo|interspeech2027.org/calls/call_for_papers/|投稿開始 1/19・更新期限 2/16
 IJCNN|機械学習||270131|270315|270412|270614|18|Cape Town|ijcnn.org/2027/|Regular Papers
@@ -191,7 +192,8 @@ ICRA|ロボット||260916||270306|270524|28|Seoul|2027.ieee-icra.org/|技術論�
 IROS|ロボット||270301|||270927|1001||www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/|IEEE RAS掲載日程
 ICCV|画像認識|||||271003|07|Hong Kong|iccv.thecvf.com/Conferences/2027|投稿締切は未確認
 ECML-PKDD|機械学習|||||270830|0903|Eindhoven|ecmlpkdd.org/2027/|投稿締切は未確認
-RecSys|情報検索|||||270823|27|Honolulu|recsys.acm.org/recsys27/|投稿締切は未確認`;
+RecSys|情報検索|||||270823|27|Honolulu|recsys.acm.org/recsys27/|投稿締切は未確認
+Oligo Workshop|ゲーム理論||270131|270314||270602|04|Corvinus University of Budapest|sites.google.com/view/oligoworkshop2027|産業組織・市場設計・オークション`;
 const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ'],rows=raw.split('\n').map(x=>x.split('|'));
 const catalog=`計算理論 FSTTCS FOCS ITCS APPROX RANDOM COCOON MFCS CSR LATIN TAMC TCS ICTCS SOFSEM CATS DLT CIAA AFL DCM MCU DCFS NCMA LATA UC CiE STACS CCC
 アルゴリズム ESA ISAAC IPEC WADS SWAT WAOA ALENEX ANALCO SOSA SODA SEA CIAC IWOCA AofA FUN ALGOSENSORS ATMOS FAW AAIM AAAC WALCOM COCOA CALDAM MAPSP IPCO ISCO SPAA OPTIMA MIP MISTA
@@ -284,6 +286,7 @@ $('forward').onclick=()=>shiftGrid(1);
 $('home').onclick=()=>shiftGrid(-offset);
 function shiftGrid(n){offset+=n;selected='';$('grid').scrollLeft=0;draw()}
 const enText={
+ "産業組織・市場設計・オークション":"Industrial organization, market design and auctions",
  "本会議・京都会場": "Main conference in Kyoto",
  "グラフ理論": "Graph theory",
  "International Conference on Algorithms and Complexity · 計算量・グラフアルゴリズム": "International Conference on Algorithms and Complexity · Complexity and graph algorithms",
