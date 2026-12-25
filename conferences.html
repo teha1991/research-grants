@@ -1,0 +1,67 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国際会議カレンダー</title>
+<style>
+body{margin:auto;max-width:1120px;padding:4vw;background:#f3f6f8;color:#153044;font:15px/1.7 system-ui}a{color:#116962;text-underline-offset:4px}header{background:#112e42;color:white;padding:26px;border-radius:18px}header a{float:right;color:#99e7d4}h1{margin:12px 0;font-size:clamp(23px,4vw,36px)}small{color:#597081}header small{color:#9de2d4;letter-spacing:2px}nav,section{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}button,select,input{border:1px solid #ccd9df;background:white;padding:10px;border-radius:9px;font:inherit;color:inherit;max-width:100%}button,select{cursor:pointer}button.on{background:#09685f;color:white}article{display:grid;grid-template-columns:1.25fr 2fr 1.1fr;gap:12px;background:white;border-radius:12px;padding:19px;margin:10px 0;border:1px solid #e0e7ea}b{font-size:19px}strong{color:#ac4618}aside{grid-column:1/-1;font-size:14px;color:#506572}footer{margin-top:28px}footer a{margin-right:14px} @media(max-width:730px){article{grid-template-columns:1fr}button{font-size:13px}header a{float:none;display:block}}
+</style><header><a href="./">研究助成 ↗</a><small>CONFERENCE CALENDAR　/　2026–27</small><h1>国際会議カレンダー</h1><div id="lead"></div></header>
+<nav id="tabs"></nav><section><input id="q" placeholder="会議名・都市・キーワード" aria-label="検索"><select id="field"><option value="">全分野</option></select><select id="sort"><option>次の投稿締切順</option><option>開催日順</option><option>採否通知順</option><option>本文締切順</option></select><select id="month"><option value="">全月</option></select><button id="reset">解除</button></section>
+<small id="counter"></small><main id="list"></main><footer>会議一覧　<a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a><br><small>資料更新 2026/12/25 · 提供リストと各会議の公開情報を使用。日付は主催者表記。時刻不明の投稿は当日中「要確認」とし、開催区分は日本の日付で判定。月は選択した並び順の基準日で絞り込みます。最新の要項は会議名からご確認ください。</small></footer><script>
+const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
+WG|グラフ|270131|270205|270409|270510|270615|18|Bamberg|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
+CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|計算量|A
+PODC|分散|270202|270208|||270621|25|Reykjavík|www.podc.org|分散計算|A
+EC|ゲーム理論||270204|270503||270712|16|Chicago|ec27.sigecom.org|本文と2ページの要約を提出・経済計算|A
+IWOCA|アルゴリズム|270208|270215|270412|270422|270621|25|Praha|kam.mff.cuni.cz/conferences/iwoca27/|組合せ・早期登録 4/26、後期登録 6/15、本会議 6/21–23|A
+FCT|計算理論||270423|270630|270714|270922|24|Craiova|dcti.ucv.ro/fct2027/|
+ECAI|AI|270426|270430|270716|270827|271002|07|Athens|ecai2027.org/important-dates.html|要旨と著者宣言が必要。一次通知 6/11、応答 6/26–30、早期登録 8/10|A
+SAND|分散||261215||270327|270630|0702|Paderborn|sand2027.cs.upb.de|動的ネットワーク・12/8から延長|A
+STACS|計算理論||261011|||270308|12|Göttingen|events.gwdg.de/event/1460/|
+SIROCCO|分散|261031|261107|||270602|04|Larnaca|cyprusconferences.org/sirocco2027/|通信計算量|A
+SOFSEM|計算理論|260915|260918|261110|261201|270202|05|Ioannina|sofsem2027.conf.uoi.gr|早期登録 1/11。ポスター 12/1、通知 12/8、最終稿 12/14|A
+WALCOM|アルゴリズム||260921|261109||270324|26||sites.google.com/gapps.ntnu.edu.tw/walcom2027||A
+AAMAS|ゲーム理論|261001|261008|261221|270125|270503|07|Hanoi|warwick.ac.uk/fac/sci/dcs/aamas2027/|AI・マルチエージェント、応答 11/20–24
+SOSA|アルゴリズム||260806|||270125|26|Philadelphia|www.siam.org/conferences-events/siam-conferences/sosa27/|
+SODA|アルゴリズム||260709|||270124|27|Philadelphia|www.siam.org/conferences-events/siam-conferences/soda27/|離散アルゴリズム
+ISAAC|アルゴリズム||260626|||261206|09||www.algo-door.com/isaac2026/|通知 9月上旬|A
+IPEC|アルゴリズム||260629|260802||260902|04||algo-conference.org/2026/ipec/|パラメータ化計算量|A
+EUMAS|ゲーム理論||260518|260630|260719|260921|25|Malmö|euramas.github.io/eumas2026/|AI|A
+ESA|アルゴリズム|260421|260423|260626|||||algo-conference.org/2026/esa/||A
+MFCS|計算理論||260424|||260824|28|Paris|mfcs2026.irif.fr|
+DNA|計算理論||260403|||260803|07|Fayetteville|dna32.sciencesconf.org|
+AofA|アルゴリズム||260301|||260622|26|Munich|aofa2026.info|確率・組合せ解析
+COCOON|アルゴリズム||260304|||260723|25|Singapore|event.ntu.edu.sg/cocoon2026|2/27から延長
+SAND|分散||260224|||260701|03|Le Havre|litis.univ-lehavre.fr/sand2026/|
+SWAT|アルゴリズム|260216|260220|260410|260417|260617|19||swat2026.compute.dtu.dk/|
+EC|ゲーム理論|260202|260209|260518||260706|10|Rome|ec26.sigecom.org|2/2 先行締切|A
+CPM|アルゴリズム||260213|||260615|17|Copenhagen|cpm2026.compute.dtu.dk|第1回 2025/11/12、本文は第2回|A
+PODC|分散|260211|260216|||260706|10|Egham|www.podc.org|ICALP・SPAA 併催
+ICALP|計算理論|260203|260206|260420||260706|10|Egham|icalppodcspaa2026.cs.rhul.ac.uk/|WS提案 2/2、Track B 応答 3/21–24|A
+WG|グラフ|260201|260204|||260602|04|Kortrijk|wg2026.be/index.html|
+IWOCA|アルゴリズム|260126|260202|260325|260406|260608|11||iwoca2026.limos.fr/|登録 5/11・5/27、WS 6/11–12、特集号 10/31
+IJCAI|AI|260112|260119|260429|260515|260818|21||2026.ijcai.org/|一次通知 3/4、応答 4/7–10、WS 8/15–17、開会 8/17
+APDCM|分散|260120|260125|260220|260306|260525|25|New Orleans|apdcm.iss-j.org/doku.php?id=apdcm2026||U
+ICDCS|分散|251205|251212|||260720|24|Gwangju|icdcs2026.icdcs.org|
+STOC|計算理論||251104|||260622|26|Salt Lake City|acm-stoc.org/stoc2026/stoc2026-cfp.html|
+SIROCCO|分散|251102|251109|||260609|11|Durham|sirocco2026.webspace.durham.ac.uk|`;
+const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','締切後・開催前','開催中','過去','すべて'],rows=raw.split('\n').map(x=>x.split('|'));
+for(let f of new Set(rows.map(x=>x[1])))$('field').add(new Option(f,f))
+for(let i=1;i<=12;i++)$('month').add(new Option(i+'月',String(i).padStart(2,'0')))
+let tab=0;
+function draw(){
+let now=Date.now(),today=new Date(now+32400000).toISOString().slice(2,10).replaceAll('-',''),order=$('sort').selectedIndex;
+let all=rows.map(r=>{
+let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
+function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
+function open(d){return d&&(z?now<time(d):today<=d)}
+let next=open(a)?a:open(p)?p:'',status=next?0:s?today>end?3:today<s?1:2:y<today.slice(0,2)?3:1,key=[next||p,s,v,p][order]||'';
+let j=next&&z?new Date(time(next)+32400000).toISOString().slice(5,16).replace('T',' ').replace('-','/'):'';
+return {status,key,r,html:'<article><div><b><a target="_blank" rel="noopener" href="https://'+u+'">'+n+' 20'+y+' ↗</a></b><br>'+f+' · '+labels[status]+'</div><div>要旨 '+dt(a)+'　本文 '+dt(p)+'<br><small>採否 '+dt(v)+'　最終稿 '+dt(c)+'</small></div><div>開催 '+dt(s)+(s&&e!==s.slice(-2)?'–'+(e.length==4?e.slice(0,2)+'/':'')+e.slice(-2):'')+'<br>'+l+'</div><aside>'+(next?'<strong>'+(next==a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z=='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認')+'</strong>　':'')+m+'</aside></article>'}
+})
+$('tabs').innerHTML=labels.map((x,i)=>'<button class="'+(i==tab?'on':'')+'" onclick="tab='+i+';draw()">'+x+' '+all.filter(t=>i==4||t.status==i).length+'</button>').join('')
+let result=all.filter(t=>(tab==4||t.status==tab)&&(!$('field').value||t.r[1]==$('field').value)&&(!$('month').value||t.key.slice(2,4)==$('month').value)&&(t.r.join(' ')+' '+t.html.split('↗')[0]).toLowerCase().includes($('q').value.trim().toLowerCase())).sort((a,b)=>(a.key||'999999').localeCompare(b.key||'999999')*(tab==3?-1:1))
+$('lead').textContent='全 '+rows.length+' 件　／　'+new Date(now+32400000).toISOString().slice(0,10)+' JST'
+$('counter').textContent=result.length+' 件表示　·　要旨は事前登録を含む　·　— は記載なし'
+$('list').innerHTML=result.map(t=>t.html).join('')||'該当する会議はありません。'
+}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=draw)
+$('reset').onclick=()=>{$('q').value='';document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);draw()}
+draw();setInterval(draw,30000)
+</script></html>
