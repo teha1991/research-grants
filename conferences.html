@@ -78,7 +78,7 @@ nav button{padding:7px 0}nav{gap:4px}
 <footer>資料更新 2026/12/25　｜　複数分野に該当する会議は各分野に表示し、総件数では同じ開催回を1件と数えます。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
 const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
 WG|グラフ|270131|270205|270409|270510|270616|18|Schloss Schney|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
-CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|計算量|A
+CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|International Conference on Algorithms and Complexity · 計算量・グラフアルゴリズム|A
 PODC|分散|270202|270208|||270621|25|Reykjavík|www.podc.org|分散計算|A
 EC|ゲーム理論||270204|270503||270712|16|Chicago|ec27.sigecom.org|本文と2ページの要約を提出・経済計算|A
 IWOCA|アルゴリズム|270208|270215|270412|270422|270621|25|Praha|kam.mff.cuni.cz/conferences/iwoca27/|組合せ・早期登録 4/26、後期登録 6/15、本会議 6/21–23|A
@@ -186,7 +186,7 @@ AI AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA
 const groups=catalog.split('\n').map(l=>l.split(' ')), dated=new Set(rows.filter(r=>r[6].startsWith('27')||r[3].startsWith('27')).map(r=>r[0].toUpperCase()));
 const cross=`計算理論 CIAC IPEC COCOON SODA ICALP LICS FSCD SAT COLT ALT QIP TQC PODS ISAAC WALCOM CPM WADS SWAT ESA APPROX RANDOM CSL FSTTCS
 アルゴリズム WG EC WINE SAGT COMSOC PODC DISC SAND SIROCCO OPODIS STOC FOCS ITCS ICALP FCT STACS MFCS SOFSEM CPM WORDS CCCG SoCG EuroCG EuroComb GD SPAA APDCM COLT ALT GECCO CEC SAT CP ICAPS SoCS SPIRE WABI RECOMB DCC LAGOS GROW GRADES ICGT FPSAC ALGOSENSORS IPDPS MATCH-UP QIP TQC
-グラフ SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
+グラフ CIAC SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
 幾何 GD SODA ESA SWAT WADS ISAAC 3DV SGP
 文字列 IWOCA CPM DLT CIAA LATA ESA SPIRE RECOMB WABI
 分散 SPAA ALGOSENSORS PPoPP MLSys SIGMETRICS
@@ -219,6 +219,9 @@ function match(n){let fs=fields(n);return fs.some(areaOK)&&(!$('field').value||f
 for(let [f] of groups)$('field').add(new Option(f,f))
 let month=0;
 let tab=0;
+const normalizeSearch=value=>value.normalize('NFKC').toLowerCase().replace(/[\s-]+/g,'');
+const initialQuery=new URLSearchParams(location.search).get('q');
+if(initialQuery){$('q').value=initialQuery;tab=4;}
 const mapRegions={Durham:'England, UK',Fayetteville:'Arkansas, USA','San Jose':'California, USA',Athens:'Greece',Melbourne:'Victoria, Australia',London:'UK',Paris:'France',Rome:'Italy',Berkeley:'California, USA',Sorrento:'Italy',Dublin:'Ireland',Palermo:'Italy',Philadelphia:'Pennsylvania, USA',Atlanta:'Georgia, USA','Schloss Schney':'Lichtenfels, Germany',Gwangju:'South Korea',Edinburgh:'Scotland, UK',Chicago:'Illinois, USA'};
 function mapLink(place){
  if(!place)return '';
@@ -229,7 +232,7 @@ function mapLink(place){
 }
 function draw(){
 let now=Date.now(),today=new Date(now+32400000).toISOString().slice(2,10).replaceAll('-',''),order=$('sort').selectedIndex;
-let query=$('q').value.toLowerCase().trim(), waiting=pending.filter(n=>match(n)&&(n+' '+fields(n).join(' ')).toLowerCase().includes(query));
+let query=normalizeSearch($('q').value), waiting=pending.filter(n=>match(n)&&normalizeSearch(n+' '+fields(n).join(' ')).includes(query));
 let all=rows.map(r=>{
 let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
 function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
@@ -246,7 +249,7 @@ if(next&&!z&&next===today)badge='本日・時刻要確認';
 let detail=next===d&&next?(z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認'):'';
 let line=next?(next===a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z==='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認'):'';
 return {r,key,status,html:'<article class="'+(next?(left<=7?'live soon':'live'):'')+'"><div class="date"><small>'+(d?'20'+d.slice(0,2)+'年 ':'')+kind+'</small><b>'+(d?+d.slice(2,4)+'/'+d.slice(4)+' <span>('+day+')</span>':'未確認')+'</b><small>'+detail+'</small><em>'+badge+'</em></div><div><div class="meta"><b>'+fields(n).join('</b><b>')+'</b><span>'+(status===1?'締切後・開催前':labels[status])+'</span>'+mapLink(l)+'</div><h3><a target="_blank" rel="noopener" href="https://'+u+'">'+n+' 20'+y+'</a></h3><p class="details">'+[a,p,v,c].map((x,i)=>'<span>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(x&&x.slice(0,2)!==y?dt(x):md(x))+'</b></span>').join('')+'</p><p>開催 '+range+'</p>'+(line?'<p class="jst">'+line+'</p>':'')+(m?'<small>'+m+'</small>':'')+'</div></article>'}
-}).filter(t=>match(t.r[0])&&(fields(t.r[0]).join(' ')+' '+t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).toLowerCase().includes(query));
+}).filter(t=>match(t.r[0])&&normalizeSearch(fields(t.r[0]).join(' ')+' '+t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).includes(query));
 $('stats').innerHTML='日程 '+rows.length+' 件　／　'+dt(today)+' JST<br><a href="https://teha1991.github.io/research-grants/">研究助成カレンダー ↗</a>';
 $('switch').innerHTML=[0,1,2,6,4,3,5].map(i=>'<button class="'+(tab===i?'on':'')+'" aria-pressed="'+(tab===i)+'" onclick="tab='+i+';month=0;draw()">'+labels[i]+' <strong>'+(i===5?waiting.length:all.filter(t=>i===4||t.status===i).length)+'</strong></button>').join('');
 $('annual').hidden=tab!==4;
