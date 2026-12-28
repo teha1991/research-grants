@@ -110,12 +110,17 @@ article.picked{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
 <div class="summary">色付きの日付を押すと、その日の締切を確認できます。会議名から公式サイト、開催地からGoogle マップを開けます。下の会議一覧の日付は主催者表記です。締切時刻が分かる場合は日本時間も併記します。要旨には事前登録を含みます。</div>
 <div id="annual" hidden><h2>年間スケジュール</h2><small id="legend"></small><nav id="months"></nav></div>
 <h2 id="current"></h2><div id="hint"></div><div id="list"></div><div id="directory"></div><button id="jump" onclick="window.scrollTo(0,0)">上に戻る ↑</button>
-<footer>資料更新 2026/12/25　｜　複数分野に該当する会議は各分野に表示し、総件数では同じ開催回を1件と数えます。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
+<footer>資料更新 2026/12/28　｜　複数分野に該当する会議は各分野に表示し、総件数では同じ開催回を1件と数えます。時刻不明の締切は日本時間の当日中まで表示します。最新情報は各会議の公式サイトをご確認ください。<br>会議一覧　<a href="https://aideadlin.es/">AI Deadlines</a><a href="https://deadlines.pieter.ai/">AI / NLP</a><a href="https://tcs-conf.github.io/">TCS</a><a href="https://conf.friedetzky.org/">Friedetzky</a><a href="https://gametheorysociety.org/conferences/">Game Theory Society</a><a href="https://lucjaulmes.github.io/cfp-timeline/#">CFP Timeline</a></footer></main><script>
 // 2026-12-25 JST: January CFP review (IJCAI, ACL, ICDCS, ICML, SIGIR, ICWSM, ISIT, EuroCG, SPAA, LICS, CAV, GECCO, KDD, WG, Oligo). CIAC official site unavailable. Next: outstanding Jan-Feb dates.
-const raw=`IJCAI|AI|270104|270111|270421||270807|13|京都|2027.ijcai.org|本会議・京都会場|A
+// 2026-12-28 JST: checked 7 indexes (TCS, timeline and CCFDDL limited by dynamic rendering, AI Deadlines stale), TCMF and IEEE FOCS (no 2027 CFP found).
+// Rechecked through Mar 28: IJCAI, WG, CIAC, PODC, EC, IWOCA, ICDCS, EuroCG, SPAA, CCC, SEA, ICALP, CPM, WORDS, EuroComb, LICS, SAT, ISIT, ACL, ICML, COLT, KDD, SIGIR, UAI, ICANN, ICWSM, GECCO, INTERSPEECH, IJCNN, IROS, Oligo Workshop, MISTA. CIAC not accessible, SPAA and LICS partial. ICCV, ECML-PKDD, RecSys: no verified submission dates.
+// Added 2027: AAIM, APDCM, WIOPT, QCTiP, IEA-AIE, ISMB, ACG, COINE, PDCO, GrAPL, JSSPP, MICCAI, IPDPS, ICS, PPoPP, IPCO, CLeaR, FAccT, ESANN, MLSys, ITW, QIP, RTLG, AofA, GD, SING, SAET, Euro-Par, AAAI-SS, Workshop on Strategic Communication and Games, Paris Workshop on Game Theory and Information, Paris Workshop on Game Theory and Language. No verified 2025/26 match for CSR, TCS, CATS, DCM, LATA, ANALCO. Revisit GTM (GTS listing only), WADS, CanadianAI, ADT, EMNLP, NeurIPS, CP.
+// Next pass: TCS FSTTCS through CiE, algorithm/graph series including ESA, IPEC, MFCS, WADS, LoG, plus crypto, geometry, information theory, AAAI satellite events and remaining ML candidates.
+// Optional trailing columns: independent submission date and label (same timezone).
+const raw=`IJCAI|AI|270104|270111|270421|270507|270807|13|京都|2027.ijcai.org/ijcai-2027-call-for-papers-main-track/|京都会場。著者情報も1/11締切、応答3/30–4/2。横琴会場は8/15–17|A
 WG|グラフ|270131|270205|270409|270510|270616|18|Schloss Schney|www.uni-bamberg.de/en/wg2027/call-for-papers/|グラフ理論|A
 CIAC|アルゴリズム||270201|270312|270402|270607|09|Palermo|ciac2027.unipa.it/call-for-papers/|International Conference on Algorithms and Complexity · 計算量・グラフアルゴリズム|A
-PODC|分散|270202|270208|||270621|25|Reykjavík|www.podc.org|分散計算|A
+PODC|分散|270202|270208|||270621|25|Reykjavík|www.podc.org/podc2027/call-for-papers/|分散計算|A
 EC|ゲーム理論||270204|270503||270712|16|Chicago|ec27.sigecom.org|本文と2ページの要約を提出・経済計算|A
 IWOCA|アルゴリズム|270208|270215|270412|270422|270621|25|Praha|kam.mff.cuni.cz/conferences/iwoca27/|組合せ・早期登録 4/26、後期登録 6/15、本会議 6/21–23|A
 FCT|計算理論||270423|270630|270714|270922|24|Craiova|dcti.ucv.ro/fct2027/|
@@ -149,25 +154,25 @@ APDCM|分散|260120|260125|260220|260306|260525|25|New Orleans|apdcm.iss-j.org/d
 ICDCS|分散|251205|251212|||260720|24|Gwangju|icdcs2026.icdcs.org|
 STOC|計算理論||251104|||260622|26|Salt Lake City|acm-stoc.org/stoc2026/stoc2026-cfp.html|
 SIROCCO|分散|251102|251109|||260609|11|Durham|sirocco2026.webspace.durham.ac.uk|
-ICDCS|分散|270106|270113|270418||270705|08|Melbourne|icdcs2027.icdcs.org/calls/call-for-research-papers/|事前登録必須|A
+ICDCS|分散|270106|270113|270418|270505|270705|08|Melbourne|icdcs2027.icdcs.org/calls/call-for-research-papers/|事前登録必須|A
 EuroCG|幾何||270117|270303|270324|270407|09|Norrköping|eurocg2027.on.liu.se/call-for-contribution/|非アーカイブ・拡張要旨|A
 SPAA|分散|270122|270129|270410||270605|11|Atlanta|spaa.acm.org/spaa-2027-call-for-papers/|第2期・FCRC全体の会期|A
-CCC|計算理論||270205|||270719|22|Seattle|computationalcomplexity.org/Archive/2027/cfp.html|計算量理論|A
-SEA|アルゴリズム|270205|270212|270414||270721|23|Karlsruhe|sea2027.iti.kit.edu/|実験アルゴリズム
+CCC|計算理論||270205|270430|270530|270719|22|Seattle|computationalcomplexity.org/Archive/2027/cfp.html|計算量理論|A
+SEA|アルゴリズム|270205|270212|270414|270511|270721|23|Karlsruhe|sea2027.iti.kit.edu/|実験アルゴリズム
 ICALP|計算理論||270210|270420||270705|09|Kraków|2027.icalp.org/home/|Track A・B（冬期）|A
 CPM|文字列||270212|270405||270616|18|London|cpm2027.github.io/|第2期・新規投稿可|A
-WORDS|文字列||270219|||270614|17|London|sites.google.com/view/words2027/|組合せ論
-EuroComb|グラフ||270322|270510||270823|27|Leipzig|www.mis.mpg.de/events/series/european-conference-on-combinatorics-graph-theory-and-applications-eurocomb27|拡張要旨
+WORDS|文字列||270219|270319|270402|270614|17|London|sites.google.com/view/words2027/|組合せ論|A
+EuroComb|グラフ||270322|270510|270524|270823|27|Leipzig|www.mis.mpg.de/events/series/european-conference-on-combinatorics-graph-theory-and-applications-eurocomb27|拡張要旨
 STOC|計算理論||261102|270201||270606|11|Atlanta|acm-stoc.org/stoc2027/|理論計算機科学|A
 LICS|論理・検証|270114|270121|270415||270621|24|Montréal|lics.siglog.org/lics27/cfp.php|タイトルと短い要旨を事前提出|A
 SoCG|幾何|261125|261202|||270621|25|Bengaluru|socg27.hotcrp.com/|計算幾何・CG Week|A
 FSCD|論理・検証|270419|270426|270628||270823|26|Nijmegen|fscd-conference.org/news/fscd-2027-cfp/|計算と演繹
-SAT|論理・検証|270215|270222|270420||270705|09||satisfiability.org/SAT27/pages/cfp.html|充足可能性|A
+SAT|論理・検証|270215|270222|270420|270428|270705|09|Barcelona, Spain|satisfiability.org/SAT27/pages/cfp.html|充足可能性|A
 ISIT|情報理論||270115|270327|270417|270627|0702|Sorrento|2027.ieee-isit.org/|1/10から延長|A
 ACL|自然言語処理||270104|270507|270521|270817|22|京都|2027.aclweb.org/|ARR投稿。査読者登録 1/6、コミット期限 3/15|A
 ICML|機械学習|270114|270122|270503||270731|0806|Rio de Janeiro|icml.cc/Conferences/2027/Dates|OpenReview 登録推奨 12/31、投稿開始 1/8|A
 COLT|学習理論||270129|270503||270628|0702|東京|learningtheory.org/colt2027/|学習理論・著者応答 4/2|A
-KDD|データマイニング|270118|270125|270503||270801|05|San Jose|kdd2027.kdd.org/research-track-call-for-papers/|Research Track 第2期|A
+KDD|データマイニング|270118|270125|270503|270517|270801|05|San Jose|kdd2027.kdd.org/research-track-call-for-papers/|Research Track 第2期|A
 SIGIR|情報検索|270114|270121|270405|270430|270719|24|San Jose|sigir2027.org/pages/submit-full.html|Full Papers|A
 UAI|機械学習||270226|270601|270708|270816|20||auai.org/uai2027/important_dates|補足資料も同時提出|A
 ICAPS|推論・計画|261207|261214|270319||270630|0702||icaps27.icaps-conference.org/dates/|自動計画
@@ -175,7 +180,7 @@ AAAI|AI|260721|260728|261130|261214|270216|23|Montréal|aaai.org/conference/aaai
 ICLR|機械学習|260918|260925|261216||270426|30||iclr.cc/Conferences/2027/CallForPapers|表現学習|A
 AISTATS|機械学習|260929|261006|270120||270503|06||aistats.org/aistats2027/|統計的学習|A
 CVPR|画像認識|261110|261116|||270620|25|Seattle|cvpr.thecvf.com/Conferences/2027/Dates|登録後に本文提出|A
-ICANN|機械学習||270316|270602||270824|27|Linköping|e-nns.org/icann2027/call-for-papers/|要旨・論文共通|A
+ICANN|機械学習||270316|270602|270623|270824|27|Linköping|e-nns.org/icann2027/call-for-papers/|要旨・論文共通|A
 KR|推論・計画|270423|270428|270630||270921|24|Buenos Aires|kr.org/KR2027/call_main_track.html|知識表現・推論|A
 ICWSM|データマイニング||270115|270315||||Edinburgh|www.icwsm.org/2027/submit/|第3期・新規論文可、開催日要確認|A
 GECCO|進化計算|270118|270125|270319|270409|270712|16|Kraków|gecco-2027.sigevo.org/Important-Dates|遺伝的アルゴリズム
@@ -248,23 +253,55 @@ WADS|アルゴリズム|250221|250221|250415||250811|13|Toronto|sites.google.com
 COMSOC|ゲーム理論||250511|250720||250917|19|Vienna|comsoc-community.org/archive/comsoc-2025/cfp/|
 LAGOS|グラフ||250510|250730|250820|251110|14|Buenos Aires|lagos.mat.br/lagos2025/index.html|
 OPTIMA|アルゴリズム|261102|261109|||261127|28|Kamianets-Podilskyi, Ukraine|easychair.org/cfp/optima2026|Modern Problems of Mathematical Modelling, Forecasting, and Optimization
-MISTA|アルゴリズム||261230|270301|270401|270608|10|Tours, France|mistaconference.net/dates/|通常論文の締切を掲載。要旨論文は2027年1月15日締切`;
+MISTA|アルゴリズム||261230|270301|270401|270608|10|Tours, France|mistaconference.net/dates/|通常論文の締切を掲載。要旨論文は2027年1月15日締切||270115|要旨論文
+AAIM|アルゴリズム|270226|270305|270409|270419|270628|30|Bozeman, Montana, USA|www.cs.montana.edu/bhz/aaim2027/cfp.html|
+APDCM|分散|270120|270125|270221|270306|270601|01|Seattle, Washington, USA|apdcm.github.io/apdcm2027.html|事前登録必須|U
+WIOPT|情報理論||270111|270228|270315|270420|23|Sophia Antipolis, France|wiopt2027.github.io/cfp.html|WiOpt · 登録と本文は同日締切|A
+QCTiP|量子計算|270108|270112|270209||270412|14|Leiden, Netherlands|2027.qctip.com/|口頭発表の登録必須。ポスターは1/26締切||270126|ポスター
+IEA-AIE|AI||270114|270310|270415|270720|22|Naples, Italy|www.i-somet.org/iea-aie2027/cfp.html|IEA/AIE · 採択論文の登録は4/10
+ISMB|文字列||270114|270330||270718|22|Copenhagen, Denmark|www.iscb.org/ismbeccb2027/call-for-submissions/proceedings|ISMB/ECCB · 条件付き採択通知 3/2、改訂 3/18|A
+ACG|AI||270115|270226||270514|15|Taipei, Taiwan|icga.org/?page_id=4211|Advances in Computer Games
+COINE|ゲーム理論|270121|270128|270301|270401|||Hanoi, Vietnam|coin-workshop.github.io/coine-2027-hanoi/|AAMAS併催。5/3または5/4のいずれか1日|A
+PDCO|分散||270122|270219|270306|270602|02|Seattle, Washington, USA|sites.google.com/view/ieeepdco|Parallel / Distributed Combinatorics and Optimization
+GrAPL|分散||270201|270228|270306|270601|01|Seattle, Washington, USA|hpc.pnl.gov/grapl/|Graphs, Architectures, Programming, and Learning
+JSSPP|分散||270207|270228||270601|01|Seattle, Washington, USA|jsspp.org/|Job Scheduling Strategies for Parallel Processing
+MICCAI|画像認識|270211|270225|||270926|1001|Auckland, New Zealand|miccai.org/2026/12/01/call-for-papers-for-miccai-2027/|査読者登録も2/11締切
+IPDPS|分散|261001|261008|270202|270220|270601|05|Seattle, Washington, USA|www.ipdps.org/ipdps2027/2027-call-for-papers.html|改訂締切 1/18|A
+ICS|分散|261201|261207|270312||270605|08|Atlanta|klab-ai3.github.io/ics2027/|International Conference on Supercomputing|A
+PPoPP|分散||260803|261026|270115|270320|24|Salt Lake City, Utah, USA|conf.researchr.org/track/PPoPP-2027/PPoPP-2027-papers||A
+IPCO|アルゴリズム||261110|270131||270615|17|New York, NY, USA|ieor.columbia.edu/ipco2027/call-papers|Integer Programming and Combinatorial Optimization|A
+CLeaR|機械学習||261116|270222|270405|270503|05|Paris|www.cclear.cc/2027/CallforPapers|Causal Learning and Reasoning|A
+FAccT|AI|261027|261103|270323||270621|24|Vila Nova de Gaia, Portugal|facctconference.org/2027/cfp.html|改訂・応答 1/28|A
+ESANN|機械学習||261125|270122||270421|23|Bruges, Belgium|www.esann.org/|延長後の締切・ハイブリッド開催
+MLSys|機械学習||261030|270228||270621|25|Bellevue, Washington, USA|mlsys.org/|本文締切 14:00 PDT
+ITW|情報理論||261011|261215|270115|270405|08|Munich, Germany|2027.ieee-itw.org/call-papers|延長後の締切|A
+QIP|量子計算|260928|261005|261130||270220|26|Singapore|qipconference.org/2027/call/|口頭発表|A
+RTLG|ゲーム理論|||||270318|20|Chennai, India|rtlg27.vercel.app/|Recent Trends in Logic and Game Theory
+AofA|アルゴリズム|||||270614|18|Université Gustave Eiffel, France|ligm.univ-eiffel.fr/~juge/aofa2027/|投稿締切は未確認
+GD|グラフ|||||270915|17|Budapest, Hungary|graphdrawing.github.io/gd2027/|Graph Drawing and Network Visualization
+SING|ゲーム理論|||||270719|21|Porto, Portugal|sites.google.com/unisa.it/sing/home|European Meeting on Game Theory
+SAET|ゲーム理論|||||270620|26|Faro, Portugal|saet.uiowa.edu/2027-saet-conference-faro-portugal-june-20-to-26-2/|投稿締切は未確認
+Euro-Par|分散|||||270823|27|Groningen, Netherlands|2027.euro-par.org/|投稿締切は未確認
+AAAI-SS|AI|||||270322|24|Santa Clara, California, USA|aaai.org/conference/spring-symposia/aaai-2027-spring-symposium-series/|AAAI Spring Symposium Series
+Workshop on Strategic Communication and Games|ゲーム理論|||||270603|04|Paris|sites.google.com/view/workshop-strategic-com|
+Paris Workshop on Game Theory and Information|ゲーム理論|||||270607|09|Paris|sites.google.com/view/parisgtfestival/2027/3rd-paris-workshop-on-game-theory-and-information|
+Paris Workshop on Game Theory and Language|ゲーム理論|||||270610|11|Paris|sites.google.com/view/parisgtfestival/2027/5th-game-theory-language-workshop|`;
 const $=id=>document.getElementById(id),dt=d=>d?'20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'—',labels=['締切前','開催前','開催中','過去','年間一覧','調査候補','開催日のみ','開催日未確認'],rows=raw.split('\n').map(x=>x.split('|'));
 const catalog=`計算理論 FSTTCS FOCS ITCS APPROX RANDOM COCOON MFCS CSR LATIN TAMC TCS ICTCS SOFSEM CATS DLT CIAA AFL DCM MCU DCFS NCMA LATA UC CiE STACS CCC
 アルゴリズム ESA ISAAC IPEC WADS SWAT WAOA ALENEX ANALCO SOSA SODA SEA CIAC IWOCA AofA FUN ALGOSENSORS ATMOS FAW AAIM AAAC WALCOM COCOA CALDAM MAPSP IPCO ISCO SPAA OPTIMA MIP MISTA
 グラフ WG GD EuroComb LAGOS GROW ICGT GRADES GASCom CANADAM FPSAC
 幾何 SoCG EuroCG CCCG SGP SPM GMP WSCG DGCI IWCIA
 文字列 CPM WORDS SPIRE DCC PSC WABI RECOMB ISMB BIBM APBC DNA
-分散 PODC DISC SIROCCO SAND ICDCS IPDPS OPODIS SSS SRDS ICDCN ADHOC-NOW PPoPP PACT Euro-Par ICPP PMAM APDCM HiPC SC HPDC ICS CLUSTER NETYS IPCCC
+分散 PDCO GrAPL JSSPP PODC DISC SIROCCO SAND ICDCS IPDPS OPODIS SSS SRDS ICDCN ADHOC-NOW PPoPP PACT Euro-Par ICPP PMAM APDCM HiPC SC HPDC ICS CLUSTER NETYS IPCCC
 論理・検証 LICS CSL SAT FSCD ICALP QPL TARK
 言語理論
 情報理論 ISIT ITW Allerton ITA ISITA ICC GLOBECOM INFOCOM NetSci NETWORKS WIOPT VALUETOOLS SIGMETRICS PERFORMANCE
 量子計算 TQC QCTiP QIP AQIS QCE QTML QCMC QCrypt
 暗号理論 CRYPTO EUROCRYPT ASIACRYPT TCC PKC FSE CHES CT-RSA ACNS SCN AFRICACRYPT INDOCRYPT LATINCRYPT SAC PQCrypto FinancialCryptography ESORICS CSF
 データベース理論 PODS
-ゲーム理論 EC AAMAS EUMAS WINE SAGT COMSOC GAMES SING SAET LOFT ADT PRIMA DAI MATES COINE MATCH-UP
+ゲーム理論 RTLG EC AAMAS EUMAS WINE SAGT COMSOC GAMES SING SAET LOFT ADT PRIMA DAI MATES COINE MATCH-UP
 学習理論 COLT ALT
-AI AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA-AIE ICAART BNAIC PAIS AAAI-SS AAAI-FSS IAAI AIES FAccT HCOMP
+AI ACG AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA-AIE ICAART BNAIC PAIS AAAI-SS AAAI-FSS IAAI AIES FAccT HCOMP
 機械学習 ICML ICLR NeurIPS AISTATS UAI ECML-PKDD ACML AutoML CoLLAs RLC RLDM CLeaR LoG MLSys IJCNN ICANN ESANN ICMLA ICMLC DSAA AABI SaTML LOD
 推論・計画 KR ICAPS CP SoCS ICGA AIIDE
 自然言語処理 ACL EMNLP NAACL EACL AACL COLM
@@ -277,12 +314,12 @@ AI AIxIA AAAI IJCAI ECAI PRICAI KES ICONIP KI SGAI CanadianAI AJCAI IBERAMIA IEA
 人間中心AI`;
 const groups=catalog.split('\n').map(l=>l.split(' ')), dated=new Set(rows.filter(r=>r[6].startsWith('27')||r[3].startsWith('27')).map(r=>r[0].toUpperCase()));
 const cross=`計算理論 CIAC IPEC COCOON SODA ICALP LICS FSCD SAT COLT ALT QIP TQC PODS ISAAC WALCOM CPM WADS SWAT ESA APPROX RANDOM CSL FSTTCS
-アルゴリズム WG EC WINE SAGT COMSOC PODC DISC SAND SIROCCO OPODIS STOC FOCS ITCS ICALP FCT STACS MFCS SOFSEM CPM WORDS CCCG SoCG EuroCG EuroComb GD SPAA APDCM COLT ALT GECCO CEC SAT CP ICAPS SoCS SPIRE WABI RECOMB DCC LAGOS GROW GRADES ICGT FPSAC ALGOSENSORS IPDPS MATCH-UP QIP TQC
-グラフ FOCS CIAC SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
+アルゴリズム PDCO GrAPL JSSPP WIOPT ACG WG EC WINE SAGT COMSOC PODC DISC SAND SIROCCO OPODIS STOC FOCS ITCS ICALP FCT STACS MFCS SOFSEM CPM WORDS CCCG SoCG EuroCG EuroComb GD SPAA APDCM COLT ALT GECCO CEC SAT CP ICAPS SoCS SPIRE WABI RECOMB DCC LAGOS GROW GRADES ICGT FPSAC ALGOSENSORS IPDPS MATCH-UP QIP TQC
+グラフ GrAPL FOCS CIAC SAND SIROCCO PODC DISC IWOCA SODA ESA ISAAC WALCOM COCOON IPEC ICALP STACS SWAT WADS SoCG EuroCG CCCG LoG NetSci ASONAM
 幾何 GD SODA ESA SWAT WADS ISAAC 3DV SGP
 文字列 IWOCA CPM DLT CIAA LATA ESA SPIRE RECOMB WABI
-分散 SPAA ALGOSENSORS PPoPP MLSys SIGMETRICS
-論理・検証 ICALP FCT MFCS STACS CSL KR CP TARK PODS LICS
+分散 WIOPT SPAA ALGOSENSORS PPoPP MLSys SIGMETRICS
+論理・検証 RTLG ICALP FCT MFCS STACS CSL KR CP TARK PODS LICS
 言語理論 ICALP FSCD LICS
 情報理論 DCC CCC ITCS TQC QIP QCrypt
 量子計算 QPL QTML QCrypt
@@ -290,9 +327,9 @@ const cross=`計算理論 CIAC IPEC COCOON SODA ICALP LICS FSCD SAT COLT ALT QIP
 データベース理論 CIKM
 ゲーム理論 IJCAI AAAI ECAI TARK AAMAS EUMAS EC COMSOC PRIMA
 学習理論 ICML AISTATS UAI NeurIPS ALT COLT CLeaR
-AI AAMAS EUMAS PRIMA DAI KR ICAPS SAT CP UAI AAAI IJCAI ECAI ICML ICLR NeurIPS AISTATS CVPR ICCV ECCV ACL EMNLP COLM KDD IJCNN ICANN ICRA IROS CoRL GECCO ICGA AIIDE
-機械学習 AAAI IJCAI ECAI AAMAS COLT ALT KDD ICDM ICWSM SIGIR RecSys ACL EMNLP CVPR ICCV ECCV ICML ICLR GECCO INTERSPEECH ICRA IROS ECML-PKDD WWW ICASSP CoRL COLM NAACL EACL AACL BMVC WACV PAKDD SDM WSDM CIKM MIDL MICCAI ISMIR CEC PPSN QTML
-推論・計画 IJCAI ECAI AAAI AAMAS SAT CP ICRA IROS
+AI COINE CLeaR AAMAS EUMAS PRIMA DAI KR ICAPS SAT CP UAI AAAI IJCAI ECAI ICML ICLR NeurIPS AISTATS CVPR ICCV ECCV ACL EMNLP COLM KDD IJCNN ICANN ICRA IROS CoRL GECCO ICGA AIIDE
+機械学習 GrAPL AAAI IJCAI ECAI AAMAS COLT ALT KDD ICDM ICWSM SIGIR RecSys ACL EMNLP CVPR ICCV ECCV ICML ICLR GECCO INTERSPEECH ICRA IROS ECML-PKDD WWW ICASSP CoRL COLM NAACL EACL AACL BMVC WACV PAKDD SDM WSDM CIKM MIDL MICCAI ISMIR CEC PPSN QTML
+推論・計画 ACG IJCAI ECAI AAAI AAMAS SAT CP ICRA IROS
 自然言語処理 INTERSPEECH SIGIR WSDM CIKM COLM ICASSP
 画像認識 ICRA IROS CoRL
 データマイニング SIGIR RecSys ECML-PKDD WSDM KDD WWW LoG NetSci
@@ -345,6 +382,26 @@ $('forward').onclick=()=>shiftGrid(1);
 $('home').onclick=()=>shiftGrid(-offset);
 function shiftGrid(n){offset+=n;selected='';$('grid').scrollLeft=0;draw()}
 const enText={
+
+ "京都会場。著者情報も1/11締切、応答3/30–4/2。横琴会場は8/15–17": "Kyoto edition. Author details due Jan 11. Response Mar 30–Apr 2. Hengqin edition Aug 15–17.",
+ "WiOpt · 登録と本文は同日締切": "WiOpt · Registration and submission due on the same day",
+ "口頭発表の登録必須。ポスターは1/26締切": "Talk registration required. Posters due Jan 26.",
+ "IEA/AIE · 採択論文の登録は4/10": "IEA/AIE · Accepted paper registration Apr 10",
+ "ISMB/ECCB · 条件付き採択通知 3/2、改訂 3/18": "ISMB/ECCB · Conditional decisions Mar 2, revisions Mar 18",
+ "AAMAS併催。5/3または5/4のいずれか1日": "At AAMAS on either May 3 or May 4, exact day pending",
+ "査読者登録も2/11締切": "Reviewer registration also due Feb 11",
+ "改訂締切 1/18": "Revisions due Jan 18",
+ "改訂・応答 1/28": "Revision and rebuttal Jan 28",
+ "延長後の締切・ハイブリッド開催": "Extended deadline · Hybrid",
+ "本文締切 14:00 PDT": "Paper deadline 14:00 PDT",
+ "延長後の締切": "Extended deadline",
+ "口頭発表": "Talks",
+ "要旨論文": "Abstract paper",
+ "ポスター": "Poster",
+ "要旨論文締切": "Abstract paper deadline",
+ "ポスター締切": "Poster deadline"
+,
+
 "第1回の締切を掲載。第2回は5月31日":"Round 1 · Round 2: May 31",
 "第1回の締切を掲載。第2回は3月15日":"Round 1 · Round 2: Mar 15",
 "IJTCS-FAW・特別枠の締切は9月15日":"IJTCS-FAW · Fast track: Sep 15",
@@ -517,7 +574,7 @@ const enText={
  "2027年の日程を未収録の候補です。略称を押すと募集要項をウェブ検索します。併催・隔年開催・休止の可能性がある会議やワークショップも含みます。": "These series have no 2027 dates listed here yet. Select a name to search for calls for papers. Some events are biennial, co-located or inactive."
 };
 const names=Object.keys(enText).filter(k=>/[^\x00-\x7f]/.test(k)).sort((a,b)=>b.length-a.length);
-const tokens=new RegExp(names.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\function draw(){')).join('|'),'g');
+const tokens=new RegExp(names.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 let en=false;
 try{en=localStorage.getItem('conference-language')==='en'}catch{}
 const langParam=new URLSearchParams(location.search).get('lang');
@@ -578,24 +635,24 @@ if(tab===3 && savedOrder===null){
 let now=Date.now(),today=new Date(now+32400000).toISOString().slice(2,10).replaceAll('-',''),order=$('sort').selectedIndex;
 let query=normalizeSearch($('q').value), waiting=pending.filter(n=>match(n)&&normalizeSearch(n+' '+fields(n).join(' ')+' '+fields(n).map(translate).join(' ')).includes(query));
 let all=rows.map((r,id)=>{
-let [n,f,a,p,v,c,s,e,l,u,m,z]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
+let [n,f,a,p,v,c,s,e,l,u,m,z,extra,extraType]=r,y=(s||p).slice(0,2),end=s.slice(0,6-e.length)+e;
 function time(d){return Date.parse(dt(d).replaceAll('/','-')+'T23:59:00'+(z=='A'?'-12:00':'Z'))}
 function open(d){return d&&(z?now<time(d):today<=d)}
-let next=open(a)?a:open(p)?p:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:7,key=[next||p,s,v,p,a,c][order]||'';
+let next=open(a)?a:open(p)?p:open(extra)?extra:'',status=next?0:!p&&s>today?6:s?today>end?3:today<s?1:2:7,key=[next||p,s,v,p,a,c][order]||'';
 let j=next&&z?new Date(time(next)+32400000).toISOString().slice(5,16).replace('T',' ').replace('-','/'):'';
 let md=d=>d?dt(d).slice(5):'—',left=next?Math.ceil(((z?time(next):Date.parse(dt(next).replaceAll('/','-')+'T23:59:59+09:00'))-now)/86400000):0;
 let range=dt(s)+(s&&e!==s.slice(-2)?'–'+(e.length==4?e.slice(0,2)+'/':'')+e.slice(-2):'');
 
 const d=tab===4?key:next||s||p, day=d?'日月火水木金土'[new Date(dt(d).replaceAll('/','-')).getUTCDay()]:'';
-const kind=d&&d===next?(next===a?'要旨締切':'本文締切'):tab===4?['本文締切','開催日','採否通知','本文締切','要旨締切','最終稿'][order]:s?'開催日':'本文締切';
+const kind=d&&d===next?(next===extra?extraType+'締切':next===a?'要旨締切':'本文締切'):tab===4?['本文締切','開催日','採否通知','本文締切','要旨締切','最終稿'][order]:s?'開催日':'本文締切';
 let badge=next&&(tab!==4||d===next)?(left<=1?'24時間以内':'あと '+left+' 日'):labels[status];
 if(next&&!z&&next===today)badge='本日・時刻要確認';
 let detail=next===d&&next?(z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認'):'';
-let line=next?(next===a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z==='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認'):'';
-let events=[a,p].flatMap((d,i)=>{
+let line=next?(next===extra?extraType:next===a?'要旨':a?'登録者向け本文':'本文')+' '+dt(next)+(j?' 23:59 '+(z==='A'?'AoE':'UTC')+' → 日本 '+j:' 時刻要確認'):'';
+let events=[a,p,extra].flatMap((d,i)=>{
  if(!open(d))return [];
  let local=z&&!$('tz').selectedIndex,stamp=local?new Date(time(d)+32400000).toISOString():'';
- return [{id,name:n+' 20'+y,type:i?'本文':'要旨',day:local?stamp.slice(0,10):dt(d).replaceAll('/','-'),clock:local?stamp.slice(11,16)+' JST':z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認',near:z?time(d)-now<=604800000:Date.parse(dt(d).replaceAll('/','-')+'T23:59:59+09:00')-now<=604800000}]
+ return [{id,name:n+' 20'+y,type:i===2?extraType:i?'本文':'要旨',day:local?stamp.slice(0,10):dt(d).replaceAll('/','-'),clock:local?stamp.slice(11,16)+' JST':z?'23:59 '+(z==='A'?'AoE':'UTC'):'時刻要確認',near:z?time(d)-now<=604800000:Date.parse(dt(d).replaceAll('/','-')+'T23:59:59+09:00')-now<=604800000}]
 });
 return {r,key,status,events,html:'<article id="conf-'+id+'" class="'+(next?(left<=7?'live soon':'live'):'')+'"><div class="date"><small>'+(d?'20'+d.slice(0,2)+'年 ':'')+kind+'</small><b>'+(d?+d.slice(2,4)+'/'+d.slice(4)+' <span>('+day+')</span>':'未確認')+'</b><small>'+detail+'</small><em>'+badge+'</em></div><div><div class="meta"><b>'+fields(n).join('</b><b>')+'</b><span>'+(status===1?'締切後・開催前':labels[status])+'</span>'+mapLink(l)+'</div><h3><a target="_blank" rel="noopener" href="https://'+u+'">'+n+' 20'+y+'</a></h3><p class="details">'+[a,p,v,c].map((x,i)=>'<span>'+['要旨','本文','採否','最終稿'][i]+' <b>'+(x&&x.slice(0,2)!==y?dt(x):md(x))+'</b></span>').join('')+'</p><p>開催 '+range+'</p>'+(line?'<p class="jst">'+line+'</p>':'')+(m?'<small>'+m+'</small>':'')+'</div></article>'}
 }).filter(t=>match(t.r[0])&&normalizeSearch(fields(t.r[0]).map(translate).join(' ')+' '+translate(t.r[8])+' '+translate(t.r[10]||'')+' '+fields(t.r[0]).join(' ')+' '+t.r.join(' ')+' '+t.r[0]+' 20'+(t.r[6]||t.r[3]).slice(0,2)).includes(query));
